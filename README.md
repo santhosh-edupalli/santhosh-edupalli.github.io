@@ -13,7 +13,8 @@ Then open http://localhost:8770
 
 ## Put it online
 
-Serve this folder from the root of a domain (Netlify, Cloudflare Pages, Vercel, or GitHub Pages with a custom domain).
+It is live at https://santhosh-edupalli.github.io/ (GitHub Pages, from the `main` branch of `santhosh-edupalli.github.io`).
+Any other host works too, as long as this folder is the root of the domain.
 Fenwake and Tarnhold are built for `/fenwake/` and `/tarnhold/`, so they will not work under a longer address such as `name.github.io/portfolio/`.
 
 ## Change it
