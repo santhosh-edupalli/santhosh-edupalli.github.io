@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dent studio</title>
+<meta name="claude:search" content="Website for Dent, a made-up interactive 3D studio. One real-time wall of glossy pins, like a pin-art toy, takes the imprint of the cursor and re-forms on scroll into waving hands, a fingerprint and four sample projects. Visitors can type a word and see it pressed into the pins. Tomato red on pink, large type, portfolio and agency landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;800&family=Funnel+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ffb5d2;--ink:#3a0518;--red:#e3201b;--pad:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.5 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,.names button,.mark{font-family:"Funnel Display",system-ui,sans-serif;font-weight:500;letter-spacing:-.022em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(44px,7.4vw,118px)}
+h2{font-size:clamp(38px,5.6vw,88px)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+#wall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
+.mark{font-size:32px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:clamp(14px,2.4vw,36px)}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+
+.hero{display:flex;flex-direction:column;height:calc(100svh - 72px);min-height:560px}
+.top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:clamp(10px,2.5vh,32px) var(--pad) 0}
+.top p{max-width:36ch;margin-bottom:18px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--pink);text-decoration:none;font-weight:600}
+.go:hover{background:var(--red);color:#fff}
+.hero .slot{flex:1;margin:28px -5vw -50px}
+
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:center;min-height:120svh;padding:18vh var(--pad) 12vh}
+.about p{max-width:46ch;margin-top:28px;font-size:19px}
+.about .slot{height:min(76svh,680px)}
+
+.work{height:460vh}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,90px);align-items:center;padding:0 var(--pad)}
+.stage .slot{height:min(78svh,780px)}
+.names button{display:block;width:100%;text-align:left;font-size:clamp(30px,4.3vw,68px);padding:9px 0}
+.names button:hover{text-decoration:underline;text-decoration-thickness:2px}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),visibility .5s}
+.more>div{overflow:hidden}
+.more p{max-width:44ch;padding:6px 0 0}
+.more p:last-child{padding-bottom:22px;font-weight:600}
+.names li.on .more{grid-template-rows:1fr;visibility:visible}
+.names li:not(.on) button{font-weight:400}
+.hint{margin-top:26px;font-size:15px}
+
+.do{background:var(--ink);color:var(--pink);padding:clamp(80px,13vw,190px) var(--pad)}
+.do :focus-visible{outline-color:var(--pink)}
+.do ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px clamp(28px,6vw,110px);margin-top:clamp(44px,6vw,90px)}
+.do h3{font:500 clamp(25px,2.4vw,36px)/1.1 "Funnel Display",sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+.do li p{max-width:46ch}
+.weeks{margin-top:clamp(90px,11vw,170px)}
+.weeks ol{margin-top:40px;display:grid;gap:10px}
+.weeks li{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.weeks li>div{grid-column:var(--a)/var(--b);background:var(--c);color:var(--ink);border-radius:32px;padding:16px 26px;min-height:92px}
+.weeks b{display:block;font:500 25px/1.15 "Funnel Display",sans-serif}
+
+.touch{padding:clamp(80px,12vw,170px) 0 0}
+.touch .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding:0 var(--pad)}
+label{display:block;margin-bottom:10px}
+input{width:100%;height:60px;border:2px solid var(--ink);border-radius:30px;background:#fff;color:var(--ink);font:500 24px "Funnel Display",sans-serif;padding:0 26px}
+.touch .slot{height:min(62svh,620px);margin:36px -4vw 0}
+footer{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;padding:64px var(--pad) 40px}
+footer .mail{font:500 clamp(25px,3vw,44px)/1.1 "Funnel Display",sans-serif;letter-spacing:-.02em}
+footer small{font-size:15px;max-width:44ch}
+footer button{min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+.nogl .slot{background:radial-gradient(circle at 40% 35%,#ff7a6b 0 12%,var(--red) 40%,transparent 44%) 0 0/16px 16px}
+
+@media(max-width:800px){
+ body{font-size:16px}
+ .top,.about,.touch .row,.do ul{grid-template-columns:minmax(0,1fr)}
+ .top{gap:18px}.top p{margin-bottom:14px}
+ .about{min-height:0;padding-top:20vh}.about p{font-size:17px}.about .slot{height:58svh}
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:42svh auto;align-content:center;gap:40px}
+ .stage .slot{height:42svh;order:-1}
+ .names button{padding:7px 0;min-height:44px}.hint{display:none}
+ .weeks li>div{grid-column:var(--m,1/-1);padding:14px 22px}
+ .do ul{gap:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more{transition:none}}
+</style>
+<link rel="icon" href="data:," data-all-sites><script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header>
+ <a class="mark" href="#top">Dent</a>
+ <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+ <section class="hero">
+  <div class="top">
+   <h1>Websites you can push around</h1>
+   <div><p>Dent is a small studio making interactive 3D for the web. Move across the pins, or press them. They push back.</p>
+   <a class="go" href="#contact">Start a project</a></div>
+  </div>
+  <div class="slot" data-scene="0" data-tilt=".5"></div>
+ </section>
+
+ <section class="about">
+  <div>
+   <h2>People remember what they touched</h2>
+   <p>Most pages are looked at and left. We build ones that answer: they bend, ripple, spring back and hold your shape for a second after you’ve gone.</p>
+   <p>Design, 3D and code sit at the same table here, so the thing you play with in week two is the thing that ships.</p>
+  </div>
+  <div class="slot" data-scene="1" data-tilt=".12" data-turn="-.32" data-r="60"></div>
+ </section>
+
+ <section class="work" id="work" aria-label="Work">
+  <div class="stage">
+   <div><ul class="names" id="names"></ul><p class="hint">Sample projects, sculpted live in the pins.</p></div>
+   <div class="slot" data-scene="2" data-tilt=".3" data-turn="-.22" data-r="60"></div>
+  </div>
+ </section>
+
+ <section class="do" id="services">
+  <h2>What we can make with you</h2>
+  <ul>
+   <li><h3>Launch sites</h3><p>One idea, played loud. For products that are easier to understand once you’ve had a go.</p></li>
+   <li><h3>Product viewers</h3><p>Turn it, open it, change the colour. Real-time models that load quickly on an ordinary phone.</p></li>
+   <li><h3>Exhibits and installations</h3><p>Browser-based pieces for museum floors, shop windows and very large screens.</p></li>
+   <li><h3>Motion systems</h3><p>Rules for how your brand moves, delivered as code your own team can use.</p></li>
+  </ul>
+  <div class="weeks">
+   <h2>Ten weeks, start to launch</h2>
+   <ol>
+    <li style="--a:1;--b:4;--c:#ffb5d2"><div><b>Play</b>Weeks 1 to 3. Rough toys, no slides.</div></li>
+    <li style="--a:3;--b:7;--c:#ff8d9c"><div><b>Prototype</b>Weeks 3 to 6. The best toy, working on your phone.</div></li>
+    <li style="--a:5;--b:10;--c:#ff6a5e"><div><b>Build</b>Weeks 5 to 9. Final models, content and code.</div></li>
+    <li style="--a:8;--b:11;--c:#ffe1ec"><div><b>Tune</b>Weeks 8 to 10. Slow devices, access, launch.</div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="touch" id="contact">
+  <div class="row">
+   <h2>Leave your mark</h2>
+   <div><label for="word">Type a word and we’ll press it into the wall</label>
+   <input id="word" maxlength="12" value="hello" autocomplete="off" spellcheck="false"></div>
+  </div>
+  <div class="slot" data-scene="6" data-tilt=".3"></div>
+ </section>
+</main>
+<footer>
+ <a class="mail" href="mailto:hello@dent.example">hello@dent.example</a>
+ <small>Dent is an imaginary studio. Its projects and contact details are samples.</small>
+ <button id="pause" aria-pressed="false">Pause motion</button>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const {sin,cos,sqrt,abs,min,max,hypot,atan2,floor,round,exp,PI}=Math;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t;
+const ease=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+
+/* ---------- content ---------- */
+const work=[
+ ['Slow Tide','A tide clock for harbour towns. The sea on screen rises and falls with the one outside.','Website and shop-window display'],
+ ['Moth Hours','A night-time field guide. Hold still and the moths come to your cursor; move and they scatter.','Interactive guide'],
+ ['Long Player','A record sleeve you can play. Drag the disc and the whole album speeds up, slows down or scratches.','Album launch'],
+ ['Block Party','A street planner for neighbours. Pull up buildings, close roads, and see where the tables fit.','Browser tool']];
+$('#names').innerHTML=work.map(([n,d,k],i)=>`<li><button data-i="${i}">${n}</button><div class="more"><div><p>${d}</p><p>${k}</p></div></div></li>`).join('');
+
+/* ---------- scenes: height 0..1 at (u,v), where the short side of the wall spans -1..1 ---------- */
+const BASE=.26;
+const cap=(x,y,ax,ay,bx,by,r)=>{const dx=bx-ax,dy=by-ay,k=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)),d=hypot(x-ax-dx*k,y-ay-dy*k)/r;return d<1?sqrt(1-d*d):0};
+const hash=(a,b)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s)};
+let T=0, asp=1;
+
+const hands=(u,v)=>{
+ const n=max(1,round(asp/1.15)), w=2*asp/n, c=floor((u+asp)/w), q=c*1.9;
+ let x=u+asp-(c+.5)*w, y=v+.12;
+ if(c&1)x=-x;
+ const a=sin(T*1.7+q)*.16, oy=y+1.1, ca=cos(a), sa=sin(a);
+ y=x*sa+oy*ca-1.1; x=x*ca-oy*sa;
+ const f=i=>sin(T*1.7+q-.6-i*.35)*.05;
+ let h=max(
+  cap(x,y,-.03,-.42,.05,-.3,.4)*.8, cap(x,y,0,-.6,0,-1.7,.25)*.62,
+  cap(x,y,-.23,-.1,-.36+f(0),.55,.115)*.78, cap(x,y,-.04,-.05,-.07+f(1),.76,.12)*.84,
+  cap(x,y,.15,-.08,.22+f(2),.62,.115)*.78, cap(x,y,.31,-.2,.47+f(3),.33,.1)*.7,
+  cap(x,y,-.22,-.5,-.68+f(4),-.08,.125)*.78);
+ return BASE*.7+h*.82;
+};
+const print=(u,v)=>{
+ const y=v+.04, e=hypot(u/.74,y/.94); if(e>1.02)return BASE*.6;
+ const yy=y-.08, r=hypot(u*1.12,yy*(yy<0?.72:.95)), a=atan2(yy,u);
+ const s=sin(r*43-a+sin(a*2+1)*.6-T*.9);
+ return BASE*.6+ease(1.02,.8,e)*(.3+.34*ease(-.5,.5,s)+.12*(1-e));
+};
+const tide=(u,v)=>{
+ const swell=sin(v*3.1+u*1.1-T*1.1)+.55*sin(v*5.3-u*2-T*1.6+1)+.3*sin(u*6+v*2+T*.9);
+ return .46+.24*swell;
+};
+const moth=(u,v)=>{
+ const flap=.8+.2*sin(T*2.3), x=abs(u)/flap, y=v-.05*sin(T*2.3);
+ const el=(cx,cy,a,rx,ry)=>{const p=x-cx,q=y-cy,c=cos(a),s=sin(a);return hypot((p*c+q*s)/rx,(q*c-p*s)/ry)};
+ const up=el(.47,.24,.5,.52,.31), lo=el(.34,-.38,-.7,.4,.26);
+ let h=0;
+ if(up<1)h=.42+.22*(1-up)*sin(x*3)+.1*(up>.82);
+ if(lo<1)h=max(h,.36+.1*(lo>.78));
+ const eye=hypot(x-.55,y-.27); if(eye<.17)h=eye<.085?.95:.2;
+ const e2=hypot(x-.36,y+.42); if(e2<.1)h=.8;
+ h=max(h,cap(x,y,0,.32,0,-.5,.13)*.95, cap(x,y,.04,.36,.36,.72,.055)*.7);
+ return BASE*.6+h*.85;
+};
+const disc=(u,v)=>{
+ const r=hypot(u,v), a=atan2(v,u); let h=0;
+ if(r<.93){h=.4+.09*sin(r*44)+.2*max(0,cos(2*(a+T*1.4)))**6; if(r>.88)h=.55}
+ if(r<.32)h=.78+.1*max(0,cos(a+T*1.4))**8; if(r<.07)h=0;
+ h=max(h,cap(u,v,.93,.86,.8,-.1,.055)*1.02,cap(u,v,.8,-.1,.5,-.42,.07)*1.02);
+ return BASE*.5+h*.86;
+};
+const blocks=(u,v)=>{
+ const s=2.6, x=u*s+.5+40, y=v*s+.5+40, i=floor(x), j=floor(y), p=x-i, q=y-j;
+ if(min(p,q)<.13||max(p,q)>.87)return .08;
+ const k=T*.45+hash(i,j)*4, n=floor(k), f=ease(.7,1,k-n);
+ const g=mix(hash(i+n,j-n*3),hash(i+n+1,j-n*3-3),f);
+ return .2+.75*g-(min(p,q)>.4&&max(p,q)<.6?.12:0);
+};
+let ink=new Float32Array(0);              // the typed word, one value per pin
+const text=(u,v,i)=>BASE*.75+.07*sin(u*2.4+v*2-T*1.3)+ink[i]*.62;
+const scenes=[hands,print,tide,moth,disc,blocks,text];
+
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const looks=[                             // page, low pins, raised pins
+ ['#ffb5d2','#c9100f','#ff5a47'],['#ffb5d2','#b80c22','#ff6d7d'],
+ ['#a9dcee','#0a4f8f','#58c3ea'],['#f8cf6a','#7a2a86','#f3a4d8'],
+ ['#f59a78','#3a0518','#e3201b'],['#cbd4a0','#15603f','#ffc93d'],
+ ['#ffb5d2','#b80c18','#ff6a55']].map(l=>l.map(rgb));
+
+/* ---------- WebGL ---------- */
+const cv=$('#wall'), gl=cv.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
+const vs=`#version 300 es
+layout(location=0)in vec3 P;layout(location=1)in vec3 N;layout(location=2)in vec2 A;layout(location=3)in vec4 S;
+uniform vec2 V,C;uniform vec2 R;uniform float D,H,W;
+out vec3 n,w;out float z,h,nb,sh;
+vec3 rot(vec3 p){float c=cos(R.x),s=sin(R.x);p=vec3(p.x,p.y*c+p.z*s,p.z*c-p.y*s);c=cos(R.y);s=sin(R.y);return vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);}
+void main(){
+ vec3 p=P*vec3(W*S.y,W*S.y,1.);if(P.z>-1.)p.z=p.z*W+S.x*H;else p.z=-26.;z=p.z;h=S.x;nb=S.z*H;sh=S.w;
+ p.xy+=A;p=rot(p);n=rot(N);p.xy+=C;w=p;
+ float d=D-p.z,a=D-1000.,b=D+1200.;
+ gl_Position=vec4(p.xy*2./V*D,((b+a)*d-2.*a*b)/(b-a),d);
+}`;
+const fs=`#version 300 es
+precision highp float;in vec3 n,w;in float z,h,nb,sh;uniform vec3 lo,hi;uniform float D,W;out vec4 o;
+void main(){
+ vec3 N=normalize(n),E=normalize(vec3(0,0,D)-w),L=normalize(vec3(-.45,.65,.62)),K=normalize(vec3(.8,-.1,.5));
+ vec3 b=mix(lo,hi,smoothstep(.12,.82,h));
+ float ao=exp(-max(0.,nb-z+W*.6)/(W*2.6));
+ float lit=max(0.,dot(N,L))*(1.-.8*sh);
+ vec3 c=b*b*(.42+1.3*lit+.3*max(0.,dot(N,K)));
+ vec3 r=reflect(-E,N);
+ float box=smoothstep(.90,.95,dot(r,L))*(1.-.85*sh);
+ float rim=pow(1.-max(0.,dot(N,E)),3.);
+ c+=vec3(1.,.95,.93)*(box*.62)+mix(b,vec3(1),.35)*rim*.16*(1.-sh);
+ c*=mix(.2,1.,ao);
+ o=vec4(sqrt(c),1);
+}`;
+let ok=!!gl, U={}, dyn, pos, count=0;
+if(gl){
+ const pr=gl.createProgram();
+ for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(x));ok=false}gl.attachShader(pr,x)}
+ gl.linkProgram(pr);gl.useProgram(pr);
+ for(const k of['V','C','R','D','H','W','lo','hi'])U[k]=gl.getUniformLocation(pr,k);
+ // a pin: rounded tip and a long shaft, revolved
+ const seg=10, prof=[]; for(let i=0;i<=4;i++){const a=i/4*PI/2;prof.push([sin(a),cos(a)-1,sin(a),cos(a)])} prof.push([1,-9,1,0]);
+ const v=[]; const vert=(q,a)=>v.push(q[0]*cos(a),q[0]*sin(a),q[1]===-1?-.999:q[1],q[2]*cos(a),q[2]*sin(a),q[3]);
+ for(let i=0;i<prof.length-1;i++)for(let j=0;j<seg;j++){const a=j/seg*2*PI,b=(j+1)/seg*2*PI,p=prof[i],q=prof[i+1];
+  if(i)vert(p,a),vert(q,b),vert(p,b); vert(p,a);vert(q,a);vert(q,b)}
+ count=v.length/6;
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
+ gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+ pos=gl.createBuffer();dyn=gl.createBuffer();gl.enable(gl.DEPTH_TEST);
+}
+if(!ok)document.body.classList.add('nogl');
+
+/* ---------- the grid of pins ---------- */
+const slots=$$('.slot'); let fresh=false, slow=0,seen=0,cut=1,vw,vh,p,cols,rows,N,X,Y,h,vel,dent,S;
+const tiltOf=s=>+s.dataset.tilt||0;
+function build(){
+ vw=innerWidth;vh=innerHeight;
+ let mw=0,mh=0; for(const s of slots){mw=max(mw,s.offsetWidth);mh=max(mh,s.offsetHeight/cos(tiltOf(s)))}
+ p=max(vw<800?7.5:11,sqrt(mw*mh/.866/(10500*cut)));
+ cols=floor(mw/p)+2;rows=floor(mh/p/.866)+2;N=cols*rows;
+ X=new Float32Array(N);Y=new Float32Array(N);h=new Float32Array(N);vel=new Float32Array(N);dent=new Float32Array(N);S=new Float32Array(N*4);ink=new Float32Array(N);
+ const A=new Float32Array(N*2);
+ for(let i=0;i<N;i++){const r=floor(i/cols);A[i*2]=X[i]=(i%cols-(cols-1)/2+(r&1?.25:-.25))*p;A[i*2+1]=Y[i]=(r-(rows-1)/2)*p*.866}
+ const dpr=min(devicePixelRatio||1,vw<800?2:1.75)*cut;cv.width=round(vw*dpr);cv.height=round(vh*dpr);
+ if(ok){gl.viewport(0,0,cv.width,cv.height);
+  gl.bindBuffer(gl.ARRAY_BUFFER,pos);gl.bufferData(gl.ARRAY_BUFFER,A,gl.STATIC_DRAW);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(2,1);
+  gl.bindBuffer(gl.ARRAY_BUFFER,dyn);gl.bufferData(gl.ARRAY_BUFFER,S.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,4,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(3,1)}
+ press();
+}
+/* draw the word once at high resolution, then read it back pin by pin */
+const word=$('#word');
+function press(){
+ const s=slots.at(-1), w=min(s.offsetWidth,vw)*.88, H=s.offsetHeight/cos(tiltOf(s))*.8, q=.5;
+ const c=document.createElement('canvas'); c.width=w*q;c.height=H*q; const g=c.getContext('2d',{willReadFrequently:true});
+ const t=[...word.value.trim()], words=word.value.trim().split(/\s+/); ink.fill(0); if(!t.length)return;
+ const F=z=>`800 ${z}px "Funnel Display",sans-serif`; let best={z:0};
+ for(let n=1;n<=min(3,t.length);n++){
+  const k=Math.ceil(t.length/n), L=n>1&&words.length===n?[...words]:[]; if(!L.length)for(let i=0;i<t.length;i+=k)L.push(t.slice(i,i+k).join(''));
+  g.font=F(100); const wide=max(...L.map(l=>g.measureText(l).width)), z=min(c.width/wide*100,c.height/L.length/.98);
+  if(z>best.z*(words.length===n?1.05:1.7))best={z,L};
+ }
+ g.font=F(best.z);g.textAlign='center';g.textBaseline='middle';
+ best.L.forEach((l,i)=>g.fillText(l,c.width/2,c.height/2+(i-(best.L.length-1)/2)*best.z*.9));
+ const d=g.getImageData(0,0,c.width,c.height).data;
+ for(let i=0;i<N;i++){let a=0;for(let m=0;m<4;m++){const x=round((X[i]+w/2+(m&1?.25:-.25)*p)*q),y=round((H/2-Y[i]+(m&2?.25:-.25)*p)*q);if(x>=0&&y>=0&&x<c.width&&y<c.height)a+=d[(y*c.width+x)*4+3]}ink[i]=a/1020}
+}
+word.addEventListener('input',press);
+
+/* ---------- input ---------- */
+const ptr={x:-1e4,y:-1e4,on:0}, waves=[]; let tap=null;
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=1});
+addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=1;tap=1});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.on=0});
+addEventListener('pointercancel',()=>ptr.on=0);
+document.documentElement.addEventListener('pointerleave',()=>ptr.on=0);
+const calm=matchMedia('(prefers-reduced-motion:reduce)'); let still=calm.matches;
+const pb=$('#pause'), paint=()=>{pb.textContent=still?'Play motion':'Pause motion';pb.setAttribute('aria-pressed',still)};
+paint();pb.onclick=()=>{still=!still;paint()};calm.addEventListener('change',()=>{still=calm.matches;paint()});
+
+const sec=$('#work'), items=$$('#names li'); let cur=-1;
+const show=i=>{if(i===cur)return;cur=i;items.forEach((l,k)=>{l.classList.toggle('on',k===i);l.firstChild.setAttribute('aria-expanded',k===i)})};
+show(0);
+$('#names').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ const run=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop+run*(+b.dataset.i+.5)/4,behavior:still?'auto':'smooth'})};
+
+/* ---------- frame ---------- */
+let scene=0, from=0, swap=0, born=performance.now(), last=born, bg=[...looks[0][0]], lo=[...looks[0][1]], hi=[...looks[0][2]], tx=0, ty=0;
+const LX=-.57, LY=.82;
+const frame=now=>{requestAnimationFrame(frame);draw(now)};
+function draw(now){
+ const gap=now-last; if(gap<200&&now-born>2500){slow+=gap;if(++seen===90){if(slow/90>23&&cut>.5){cut*=.8;build();fresh=true}slow=seen=0}}
+ const dt=min(.033,gap/1000); last=now; if(!still)T+=dt; else if(!T)T=1.2;
+
+ // which project is on stage
+ const run=sec.offsetHeight-vh, k=clamp(floor(clamp((scrollY-sec.offsetTop)/run)*4),0,3); show(k);
+
+ // the wall flies from one empty slot in the layout to the next
+ const R=slots.map(s=>{const r=s.getBoundingClientRect();return{s,x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,a:tiltOf(s),b:+s.dataset.turn||0,r:+s.dataset.r||0}});
+ let i=0; while(i<R.length-1&&R[i+1].y<=vh/2)i++;
+ const a=R[i], b=R[min(i+1,R.length-1)], raw=b===a?0:clamp((vh/2-a.y)/(b.y-a.y)), t=ease(.3,.85,raw);
+ const g={}; for(const q of['x','y','w','h','a','b','r'])g[q]=mix(a[q],b[q],t);
+ if(vw<=800){const o=raw<.5?a:b,s=max(.001,1-ease(.32,.5,raw)+ease(.5,.68,raw));Object.assign(g,o);g.w*=s;g.h*=s;g.r=min(g.r,g.w/2,g.h/2)} // small screens: fold away and reopen, clear of the text
+ let want=+((vw<=800?raw:t)<.5?a:b).s.dataset.scene; if(want===2)want+=k;
+ if(want!==scene){from=scene;scene=want;swap=now}
+
+ const f=1-exp(-dt*5), l=looks[scene];
+ for(let c=0;c<3;c++){bg[c]=mix(bg[c],l[0][c],f);lo[c]=mix(lo[c],l[1][c],f);hi[c]=mix(hi[c],l[2][c],f)}
+ document.body.style.backgroundColor=`rgb(${bg.map(c=>round(c*255))})`;
+ if(!ok||document.hidden)return;
+
+ const on=ptr.on&&!still; tx=mix(tx,on?(ptr.y/vh-.5)*.14:0,f*.7); ty=mix(ty,on?(ptr.x/vw-.5)*.2:0,f*.7);
+ const ax=g.a-tx, ry=g.b+ty, D=max(1500,vh*2), CX=g.x-vw/2, CY=vh/2-g.y;
+ const HW=g.w/2, HH=g.h/2/cos(g.a), sm=min(HW,HH), depth=clamp(sm*.34,46,120);
+ asp=HW/sm;
+
+ // pointer ray into the wall's own space (inverse of the shader's rotation)
+ const inv=(x,y,z)=>{let c=cos(ry),s=sin(ry);const x1=x*c-z*s,z1=x*s+z*c;c=cos(ax);s=sin(ax);return[x1,y*c-z1*s,y*s+z1*c]};
+ const O=inv(-CX,-CY,D), V=inv(ptr.x-vw/2,vh/2-ptr.y,-D), m=(depth*.45-O[2])/V[2], px=O[0]+V[0]*m, py=O[1]+V[1]*m;
+ const Rp=max(34,min(74,sm*.24));
+ if(tap){if(ptr.on||tap){waves.push([px,py,now]);if(waves.length>5)waves.shift()}tap=null}
+ while(waves[0]&&now-waves[0][2]>2200)waves.shift();
+
+ const F1=scenes[scene], F0=scenes[from], front=still?1e9:(now-swap)*1.5, rise=still?1e9:(now-born)*1.1, fade=exp(-dt*1.25);
+ for(let j=0;j<N;j++){
+  const x=X[j], y=Y[j];
+  // inside the slot's rounded shape?
+  const ex=abs(x)-HW+g.r, ey=abs(y)-HH+g.r, sd=hypot(max(ex,0),max(ey,0))+min(max(ex,ey),0)-g.r, vis=clamp(-sd/p*3+.4);
+  S[j*4+1]=vis; if(!vis){h[j]*=.9;dent[j]=0;S[j*4]=h[j];continue}
+  const rr=hypot(x,y), u=x/sm, v=y/sm;
+  let to=rr<front?F1(u,v,j):F0(u,v,j);
+  if(rr<front&&rr>front-130)to+=.22*sin((front-rr)/130*PI);
+  if(rr>rise)to=.12;
+  if(ptr.on){const d=hypot(x-px,y-py)/Rp;if(d<2.2){const q=exp(-d*d*1.6);if(q>dent[j])dent[j]=mix(dent[j],q,min(1,dt*22));to+=.16*exp(-((d-1.45)**2)*7)}}
+  dent[j]*=fade;
+  for(const w of waves){const e=(now-w[2])/1000,d=hypot(x-w[0],y-w[1])-e*620;if(abs(d)<110)to+=.42*cos(d/110*PI/2)*exp(-e*1.7)}
+  to=clamp(to*(1-dent[j]*.96),0,1.15);
+  if(fresh)h[j]=to;
+  vel[j]+=((to-h[j])*190-vel[j]*19)*dt; h[j]+=vel[j]*dt; S[j*4]=h[j];
+ }
+ fresh=false;
+ // contact shading: average of the neighbours, and a short march towards the light
+ for(let j=0;j<N;j++){ if(!S[j*4+1])continue;
+  const c=j%cols, r=(j/cols)|0, L=c?j-1:j, Q=c<cols-1?j+1:j, B=r?j-cols:j, A=r<rows-1?j+cols:j;
+  S[j*4+2]=(h[L]*S[L*4+1]+h[Q]*S[Q*4+1]+h[B]*S[B*4+1]+h[A]*S[A*4+1])/4;
+  let s=0; for(let q=1;q<6;q++){const cc=round(c+LX*q*1.2),rw=round(r+LY*q*1.3);if(cc<0||rw>=rows)break;const n=rw*cols+cc;if(!S[n*4+1])break;s=max(s,((h[n]-h[j])*depth-q*p*.85)/(p*1.4))}
+  S[j*4+3]=min(1,s);
+ }
+ gl.bindBuffer(gl.ARRAY_BUFFER,dyn);gl.bufferSubData(gl.ARRAY_BUFFER,0,S);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform2f(U.V,vw,vh);gl.uniform2f(U.C,CX,CY);gl.uniform2f(U.R,ax,ry);gl.uniform1f(U.D,D);gl.uniform1f(U.H,depth);gl.uniform1f(U.W,p*.485);
+ gl.uniform3fv(U.lo,lo);gl.uniform3fv(U.hi,hi);
+ gl.drawArraysInstanced(gl.TRIANGLES,0,count,N);
+}
+
+let rt, ow=innerWidth;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==ow||abs(innerHeight-vh)>120){ow=innerWidth;rebuild()}},120)});
+cv.addEventListener('webglcontextlost',()=>{ok=false;document.body.classList.add('nogl')});
+const rebuild=()=>{build();fresh=true;draw(performance.now())}; // redraw at once so the wall never blinks out
+build();draw(performance.now());requestAnimationFrame(frame);
+document.fonts?.load('800 100px "Funnel Display"').then(press);
+document.fonts?.ready.then(rebuild);
+const hot=window.claude?.hot; hot?.snapshot?.(()=>({word:word.value}));
+hot?.ready?.(d=>{if(d?.word!=null){word.value=d.word;press()}});
+}
+</script>
+</body>
+</html>

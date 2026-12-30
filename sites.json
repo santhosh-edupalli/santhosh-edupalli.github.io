@@ -1,0 +1,26 @@
+[
+ {"group":"Studios","sites":[
+  {"path":"noon","name":"Noon","line":"A design studio whose shadows follow the real sun over Hyderabad.","bg":"#dedbd1","fg":"#24221d"},
+  {"path":"lull","name":"Lull","line":"A studio for the half awake, set on a lake at night.","bg":"#3a2f66","fg":"#ffffff"},
+  {"path":"dent","name":"Dent","line":"A wall of pins that keeps the shape of whatever pushes it.","bg":"#ffa9cb","fg":"#4a0416"},
+  {"path":"aphelion","name":"Aphelion","line":"Neon, still water and an eclipse behind glass.","bg":"#0c2036","fg":"#ffd9a6"},
+  {"path":"gullet","name":"Gullet","line":"Press and hold to be swallowed by the next page.","bg":"#c9261a","fg":"#ffffff"}]},
+ {"group":"Shops","sites":[
+  {"path":"geode","name":"Vug","line":"Hold a rock until it breaks and see what grew inside.","bg":"#e3b01c","fg":"#1c1712"},
+  {"path":"ninefold","name":"Ninefold","line":"A clothing shop behind a curtain you can draw.","bg":"#33475a","fg":"#ffffff"},
+  {"path":"fenwake","name":"Fenwake","line":"Coffee in three roasts, one for each hour you drink it.","bg":"#a9cff0","fg":"#2a1030"},
+  {"path":"loomhouse","name":"Loomhouse","line":"Sixteen looks on a runway. Tap one to see it up close.","bg":"#2a1a18","fg":"#f8d98c"},
+  {"path":"loom-and-lane","name":"Loom & Lane","line":"Click a piece and see it worn, or mix your own outfit.","bg":"#5c1230","fg":"#fbd9d3"}]},
+ {"group":"Games and places","sites":[
+  {"path":"neon-harbor","name":"Neon Harbor","line":"An open city to drive through, with five jobs to do.","bg":"#27333f","fg":"#ffc38a"},
+  {"path":"sunlit-atrium","name":"Sunlit Atrium","line":"Walk a hall full of plants and move the sun yourself.","bg":"#6b5b41","fg":"#fff6e0"},
+  {"path":"emberwick","name":"Emberwick","line":"A small quest with a village, monsters and nightfall.","bg":"#16301f","fg":"#ff9d85"},
+  {"path":"tidepool-match","name":"Tidepool","line":"Match three sea creatures before the moves run out.","bg":"#0d5263","fg":"#d7fbff"},
+  {"path":"lantern-drift","name":"Lantern Drift","line":"Float a lantern through five groovy rounds.","bg":"#f6409a","fg":"#2c0b4d"}]},
+ {"group":"Products and ideas","sites":[
+  {"path":"tarnhold","name":"Tarnhold","line":"A vault door that opens as you scroll.","bg":"#1d2638","fg":"#f3ead6"},
+  {"path":"overshoot","name":"Overshoot","line":"The twelve principles of animation, performed by one ball.","bg":"#8d1579","fg":"#ffffff"},
+  {"path":"mordant","name":"Mordant","line":"Twelve cloths drawn by code, ready to dye again.","bg":"#8a2414","fg":"#fbeccb"},
+  {"path":"orbit","name":"Orbit","line":"A planner from another planet.","bg":"#1c0f33","fg":"#b9f53c"},
+  {"path":"tidewick","name":"Tidewick","line":"A puzzle game where every step moves the tide.","bg":"#ff9b78","fg":"#0c3a40"}]}
+]

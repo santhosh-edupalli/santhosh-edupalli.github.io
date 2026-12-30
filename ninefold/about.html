@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About, Ninefold</title>
+<meta name="description" content="How Ninefold chooses cloth by weight and cuts it wide. A range of eighteen pieces, kept in stock.">
+<meta name="claude:search" content="How Ninefold chooses cloth by weight and cuts it wide. A range of eighteen pieces, kept in stock.">
+<meta property="og:title" content="About, Ninefold">
+<meta property="og:description" content="How Ninefold chooses cloth by weight and cuts it wide. A range of eighteen pieces, kept in stock.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="film/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2374262c'/%3E%3Cg fill='%23f6e4dc'%3E%3Crect x='1' width='1' height='36' opacity='0.35'/%3E%3Crect x='5' width='2' height='36' opacity='0.6'/%3E%3Crect x='9' width='1' height='36' opacity='0.9'/%3E%3Crect x='13' width='2' height='36' opacity='0.45'/%3E%3Crect x='17' width='1' height='36' opacity='0.75'/%3E%3Crect x='21' width='2' height='36' opacity='1'/%3E%3Crect x='25' width='1' height='36' opacity='0.5'/%3E%3Crect x='29' width='2' height='36' opacity='0.7'/%3E%3Crect x='33' width='1' height='36' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <button id="menuOpen" class="menubtn">Menu</button>
+  <a class="logo" href="index.html">Ninefold</a>
+  <nav aria-label="Main"><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html" aria-current=page>About</a><a href="help.html">Help</a></nav>
+  <div class="acts"><button data-find class="findbtn" aria-keyshortcuts="/">Search</button><button id="bagOpen" class="bagbtn">Bag <span id="bagN">0</span></button></div>
+</header>
+
+<main id="main">
+<section class="ahero"><picture><source media="(max-width:900px)" srcset="film/hall_tall.webp" width="972" height="1080"><img src="film/hall.webp" alt="Six figures standing in front of nine tall hanging cloths, each in its own pattern" width="1920" height="1080" fetchpriority="high"></picture><h1>We start with the&nbsp;cloth.</h1>
+  <p>A garment is one flat length of cloth, folded until it fits a person. We pick the cloth first, for its weight and how it falls, and let that decide the shape.</p></section>
+<section id="cut" class="cut" aria-labelledby="cutT"><div class="cutin"><div class="cuth"><h2 id="cutT">Nine pieces make one sweatshirt</h2><p>Laid flat on the cloth first, close together, so little is wasted. Scroll and it goes together.</p></div><div id="cutBox" class="flag cutbox"><svg id="cutS" viewBox="0 0 880 400" role="img" aria-label="Nine flat pattern pieces that move together into a sweatshirt"></svg></div></div></section>
+<section class="acloth" aria-label="Moving cloth"><canvas id="ac" aria-hidden="true"></canvas></section>
+<section class="weights" aria-labelledby="wT"><div><h2 id="wT">Heavy</h2><p>Weight is what makes a wide shape hang instead of cling. These bars are to scale, in grams per square metre. A light summer T-shirt is around 150.</p></div>
+  <ul id="bars"></ul></section>
+<section class="awide"><img src="sets/wide_gallery.webp" alt="Figure in a white tee and wide faded jeans, in a gallery beside a large wave-patterned cloth" loading="lazy" width="1920" height="1080"><div><h2>Wide</h2><p>Room in the leg, a dropped shoulder, a hem that reaches the floor. We cut for movement, then stop. No darts to correct a shape that was right to begin with.</p><a class="link" href="index.html#looks">See it worn</a></div></section>
+<section class="asmall" aria-labelledby="sT"><h2 id="sT">And that is all of it</h2><p>Eighteen pieces, made to go together in any order.</p><ul id="all18"></ul></section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><h2>Shop</h2><a href="shop.html">All pieces</a><a href="shop.html?type=top">Tops</a><a href="shop.html?type=pants">Trousers</a><a href="shop.html?type=shoes">Shoes</a><a href="shop.html?saved=1">Saved</a></div>
+    <div><h2>Ninefold</h2><a href="index.html#looks">Looks</a><a href="about.html">About</a></div>
+    <div><h2>Help</h2><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#sizes">Size guide</a><a href="help.html#fit">Find my size</a><a href="help.html#care">Care</a></div>
+    <p class="fnote">Free delivery over $200.<br>30 days to send it back.</p>
+  </div>
+  <p class="word" aria-hidden="true">Ninefold</p>
+  <small>Concept store. Products, prices and policies are samples.</small>
+</footer>
+
+<dialog id="menu" class="menu" aria-label="Menu"><button class="link" id="menuClose">Close</button><nav><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html" aria-current=page>About</a><a href="help.html">Help</a><a href="shop.html?saved=1">Saved</a></nav></dialog>
+
+<dialog id="bag" class="bag" aria-labelledby="bagT">
+  <div class="bhead"><h2 id="bagT">Your bag</h2><button class="link" id="bagClose">Close</button></div>
+  <ul id="bagList"></ul>
+  <div class="bfoot" id="bfoot"><p><span>Subtotal</span><b id="sub"></b></p><p id="ship" class="ship"></p><i class="meter" id="meter" aria-hidden="true"></i><button class="solid" id="checkout">Checkout</button><p id="coMsg" role="status" class="ship"></p></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/data.js"></script><script src="js/cloth.js"></script><script src="js/graphic.js"></script><script src="js/site.js"></script><script src="js/find.js"></script><script src="js/about.js"></script>
+</body>
+</html>

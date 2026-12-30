@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tidewick game site</title>
+<meta name="claude:search" content="A launch website for Tidewick, a sample turn-based puzzle adventure set in a drowned city, with three playable rooms in the page. You step across rooftops while the tide rises and falls with every move, collect lantern wicks and light the lighthouse. Its coral dusk scene is built from layered parallax planes that move at different speeds with scroll and mouse, sinking into deep teal water, with characters, places, a fact sheet and a news signup. An indie game landing page template.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#ff8f70;--peach:#ffd3a6;--foam:#fff3df;--coral:#f2573d;--ink:#12383d;--sea:#187c7e;--deep:#0f5c63;--abyss:#0b444c;--sun:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--abyss)}
+body{margin:0;background:var(--abyss);color:var(--foam);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:25px}p{margin:0;text-wrap:pretty}svg{display:block}
+.band{position:relative;padding:clamp(64px,8vw,116px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto;position:relative}
+.intro{max-width:60ch;margin-top:16px;font-size:18px}
+a{color:inherit}
+button,.btn{font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 #0a2529;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0a2529}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0a2529}
+.btn.light{background:var(--foam);color:var(--ink);box-shadow:0 5px 0 #d99a72}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:26px;padding:10px max(5vw,16px);background:var(--foam);color:var(--ink)}
+nav .logo{font:400 25px Caprasimo,"Cooper Black",serif;text-decoration:none;margin-right:auto;display:flex;gap:9px;align-items:center;min-height:44px}
+nav a{text-decoration:none;font-weight:600}nav a:not(.logo):not(.btn){min-height:44px;display:flex;align-items:center}
+nav a:not(.logo):not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{min-height:44px;padding:0 18px;background:var(--coral);background:#c93a22;box-shadow:none}
+@media(max-width:760px){nav a:not(.logo):not(.btn){display:none}}
+
+header{position:relative;height:min(900px,calc(100svh - 64px));min-height:640px;overflow:clip;background:var(--sky);color:var(--ink);text-align:center}
+header>.front{z-index:3;pointer-events:none}header>svg{overflow:visible;position:absolute;left:50%;top:0;height:100%;width:max(100%,1440px);transform:translateX(-50%)}
+.hcopy{position:relative;z-index:2;will-change:transform;padding:clamp(36px,7vh,72px) 16px 0}
+h1{font-size:clamp(66px,14vw,150px);line-height:.92;color:var(--foam);text-shadow:0 6px 0 #b93f2b}
+.hcopy p{font-size:clamp(18px,2vw,21px);font-weight:600;max-width:36ch;margin:18px auto 22px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media(max-width:1000px){header{background:#fb7a5d}header>svg{transform:translateX(-61%);top:64px}}
+.w1,.w2,.w3{animation:roll 9s linear infinite}.w2{animation-duration:13s;animation-direction:reverse}.w1{animation-duration:19s}
+@keyframes roll{to{transform:translateX(-240px)}}
+.boat{animation:bob 4.4s ease-in-out infinite;transform-origin:770px 720px}
+@keyframes bob{0%,100%{transform:translateY(-5px) rotate(-2.2deg)}50%{transform:translateY(7px) rotate(2.4deg)}}
+.beam{transform-origin:1010px 446px;animation:beam 9s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.gull{animation:gull 21s linear infinite}.gull.b{animation-duration:29s;animation-delay:-12s}
+@keyframes gull{from{transform:translate(200px,500px)}50%{transform:translate(720px,440px)}to{transform:translate(1300px,520px)}}
+
+#play{padding-top:clamp(40px,4.4vw,60px);background:linear-gradient(var(--sea),#146e72)}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,76px);align-items:center}
+.rules{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.rules li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center}.rules svg{width:52px;height:52px}
+.case{background:var(--foam);color:var(--ink);border-radius:34px;padding:16px;box-shadow:inset 0 -9px 0 #e3bf97,0 16px 0 #0d5358}
+.top{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:2px 4px 12px}
+.rooms{display:flex;gap:6px;margin-right:auto}
+.rooms button,.ic{min-width:44px;height:44px;border:0;border-radius:13px;background:#f3dcbd;color:var(--ink);padding:0 11px}
+.rooms button[aria-pressed=true]{background:var(--ink);color:#fff}.rooms button.done::after{content:" ✓"}
+.screen{position:relative;border-radius:20px;overflow:hidden;background:#0f6a70;box-shadow:inset 0 0 0 4px #12383d}
+#board{display:block;width:100%;height:auto;max-height:470px;touch-action:manipulation}
+#board .cell{cursor:pointer}
+.water,.foam,.dot,.item{transition:transform .38s ease,opacity .38s ease}
+#hero{transition:transform .24s cubic-bezier(.3,1.3,.6,1)}
+.tide{display:flex;align-items:flex-end;gap:14px;padding:14px 6px 10px}
+.tide b{flex:1;font-weight:600;line-height:1.35;min-height:46px;display:flex;align-items:center}
+.pips{display:flex;gap:6px}.pips span{display:grid;gap:3px;justify-items:center;font-size:13px;font-weight:600}
+.pips i{display:block;width:38px;height:36px;border-radius:9px;background:#f3dcbd;position:relative;overflow:hidden}
+.pips i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:#1c8f90}
+.pips span:first-child i{outline:3px solid var(--coral)}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.pad button{height:50px;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:0;box-shadow:0 4px 0 #0a2529}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a2529}
+.pad .alt{background:#f3dcbd;color:var(--ink);box-shadow:0 4px 0 #dcb78c}.pad .wide{grid-column:span 2}
+.pad button:disabled{opacity:.45;cursor:default}
+.over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:#0b444ce0;color:var(--foam)}
+.over[hidden]{display:none}.over div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+#tide{background:var(--foam);color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:40px}
+.three svg{border-radius:22px;width:100%;height:auto;background:#0f6a70}.three h3{margin:18px 0 6px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}.game{grid-template-columns:minmax(0,1fr)}}
+
+#cast{background:var(--deep)}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
+.cast button{border:0;padding:0;border-radius:26px;overflow:hidden;width:100%;display:block}
+.cast svg{width:100%;height:auto}.cast h3{margin:18px 0 6px}
+.cast button:hover svg g.b{animation:hop .5s ease}@keyframes hop{40%{transform:translateY(-12px)}}
+@media(max-width:1000px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.cast{gap:26px 14px}.cast p{font-size:15px}.cast h3{font-size:21px}}
+
+#places{background:#ff9e7c;color:var(--ink)}
+.places{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:40px}
+.places figure{margin:0;position:relative;border-radius:26px;overflow:hidden;background:var(--ink)}
+.places figure:first-child{grid-row:span 2}
+.places figure{display:flex;flex-direction:column}.places svg{width:100%;height:auto;flex:1 1 auto;min-height:240px}
+.places figcaption{padding:20px 24px;background:var(--foam)}
+.places figure:first-child svg{flex:1 1 0;min-height:clamp(420px,46vw,600px)}
+@media(max-width:760px){.places{grid-template-columns:minmax(0,1fr)}}
+
+#news{background:var(--abyss);padding-bottom:0;overflow:clip}
+.end{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px)}
+@media(max-width:860px){.end{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+form label{flex-basis:100%;font-weight:600}
+input{flex:1 1 220px;height:52px;border:0;border-radius:16px;padding:0 18px;font:500 17px Figtree,sans-serif;background:#fff;color:var(--ink)}
+#msg{margin-top:14px;min-height:27px;font-weight:600;color:var(--sun)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 26px}
+dt,dd{margin:0;padding:12px 0;border-bottom:1px solid #ffffff2b}dt{font-weight:700}
+.under{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#cast{overflow:clip}.bed{display:block;overflow:visible;position:relative;max-width:none;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:150px;margin-top:56px}
+footer{position:relative;background:#d9a06b;color:#2c2415;padding:20px max(5vw,16px) 30px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;font-weight:600}footer span:first-child{margin-right:auto}
+.rope{position:fixed;right:22px;top:64px;width:2px;height:calc((100vh - 170px)*var(--p,0) + 20px);background:#ffe08a;z-index:10;pointer-events:none}
+.rope svg{position:absolute;top:100%;left:-15px;width:32px}
+@media(max-width:1360px){.rope{display:none}}
+@media(max-width:560px){header>svg{top:96px;transform:translateX(-59.7%)}.hcopy{padding-top:26px}.top{gap:6px}.rooms button{padding:0 5px}.ic{font-size:14px;padding:0 8px}#count{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style><link rel="icon" href="data:," data-all-sites><script src="../nav.js" defer data-all-sites></script></head><body>
+
+<nav aria-label="Main"><a class="logo" href="#top"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M7 6a6 6 0 0 1 12 0" fill="none" stroke="#12383d" stroke-width="2.5"/><rect x="3" y="6" width="20" height="5" rx="2" fill="#12383d"/><path d="M5 11h16l2 15H3z" fill="#ffe08a"/><path d="M13 14c5 5 3 10 0 10s-5-5 0-10" fill="#f2573d"/><rect x="2" y="26" width="22" height="5" rx="2" fill="#12383d"/></svg>Tidewick</a>
+<a href="#play">Play a room</a><a href="#tide">The tide</a><a href="#cast">Cast</a><a href="#places">Places</a><a class="btn" href="#news">Launch news</a></nav>
+
+<header id="top" data-scene="hero">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#fb7a5d"/><stop offset=".72" stop-color="#ffd0a0"/></linearGradient>
+<linearGradient id="bm"><stop stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="tw"><stop offset=".5" stop-color="#fff3df"/><stop offset=".5" stop-color="#ecc9a8"/></linearGradient>
+<clipPath id="tc"><path d="M982 474h56l16 196h-88z"/></clipPath></defs>
+<rect width="1440" height="900" fill="url(#sk)"/>
+<g data-d=".5"><circle cx="560" cy="640" r="230" fill="#ffe9b8"/><circle cx="560" cy="640" r="300" fill="#ffe9b8" opacity=".28"/></g>
+<g fill="#ffe3c4"><g data-d=".42"><path d="M-30 420q60-30 130-8 60-30 130 8z" opacity=".5"/><path d="M1180 390q60-34 130-10 70-26 150 10z" opacity=".5"/></g><g data-d=".3"><path d="M60 250q30-46 84-28 34-52 92-20 60-12 72 48z" opacity=".75"/><path d="M1120 210q26-40 76-24 40-52 100-14 66-6 78 38z" opacity=".75"/></g></g>
+<g data-d=".13"><g class="beam"><path d="M1010 446L-300 250v300z" fill="url(#bm)" transform="matrix(-1 0 0 1 2020 0)" opacity=".6"/><path d="M1010 446L-400 270v330z" fill="#fff6d8" opacity=".26"/></g></g>
+</svg>
+<div class="hcopy" data-d=".3"><h1>Tidewick</h1><p>A turn-based puzzle adventure in a drowned city, where every step you take moves the tide.</p><div class="cta"><a class="btn" href="#play">Play a room now</a><a class="btn light" href="#news">Get launch news</a></div></div>
+<svg class="front" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g data-d=".3"><g id="farcity"></g></g><g data-d=".21"><g id="midcity"></g></g>
+<g data-d=".26"><g fill="none" stroke="#7d3a3a" stroke-width="4" stroke-linecap="round"><path class="gull" d="M-18-6q10-8 18 4 8-12 18-4"/><path class="gull b" d="M-14-4q8-7 14 3 6-10 14-3"/></g></g>
+<g data-d=".13"><path d="M880 700q20-60 74-58 30-24 80-8 66 0 98 76z" fill="#8f4a4a"/><path d="M1034 634q66 0 98 76h-90q20-40-8-76z" fill="#6f3a42"/>
+<path d="M982 474h56l16 196h-88z" fill="url(#tw)"/><g clip-path="url(#tc)" fill="#e2503a"><path d="M960 510h100v36H960zM960 582h100v36H960z"/><path d="M1010 510h50v36h-50zM1010 582h50v36h-50z" fill="#b93f2b"/></g>
+<path d="M998 670v-26a12 12 0 0 1 24 0v26z" fill="#12383d"/><rect x="972" y="466" width="76" height="11" rx="4" fill="#12383d"/><rect x="988" y="428" width="44" height="38" fill="#ffe08a"/><path d="M988 428v38M1003 428v38M1017 428v38M1032 428v38" stroke="#12383d" stroke-width="4"/><path d="M980 430q30-44 60 0z" fill="#b93f2b"/><circle cx="1010" cy="404" r="5" fill="#12383d"/>
+</g>
+<g data-d=".08"><path class="w1" d="" data-w="690,16" fill="#63b3a4"/></g>
+<g data-d=".02"><path class="w2" d="" data-w="728,18" fill="#2f9791"/></g>
+<g data-d="-.03"><g class="boat"><path d="M670 706h206q-14 58-58 58h-92q-44 0-56-58z" fill="#e2503a"/><path d="M790 706h86q-14 58-58 58h-40q22-20 12-58z" fill="#b93f2b"/><rect x="662" y="698" width="222" height="13" rx="6" fill="#fff3df"/>
+<path d="M848 700V560" stroke="#6b3b32" stroke-width="7" stroke-linecap="round"/><path d="M848 564q-28-14-40 10" fill="none" stroke="#6b3b32" stroke-width="5"/><circle cx="808" cy="596" r="46" fill="#fff1bd" opacity=".45"/><path d="M797 582h22l4 28h-30z" fill="#ffe08a"/><path d="M795 580h26M791 612h34" stroke="#12383d" stroke-width="6" stroke-linecap="round"/>
+<use href="#wick" x="662" y="536" width="150" height="165"/></g></g>
+<g data-d="-.12"><path class="w3" d="" data-w="780,20" fill="#23898a"/></g>
+<g data-d="-.34"><path d="M-90 1000V742l96-74 96 74v258z" fill="#0f5c63"/><path d="M58 1000V708l44 34v258z" fill="#0b444c"/><path d="M-110 756L6 662l116 94" fill="none" stroke="#12383d" stroke-width="20" stroke-linejoin="round"/><path d="M-14 756a20 20 0 0 1 40 0v36h-40z" fill="#ffe08a"/><path d="M130 1000V800l70-52 70 52v200z" fill="#0f5c63"/><path d="M116 812l84-66 84 66" fill="none" stroke="#12383d" stroke-width="17" stroke-linejoin="round"/>
+<path d="M1230 1000V762l98-78 98 78v238z" fill="#0f5c63"/><path d="M1372 1000V720l54 42v238z" fill="#0b444c"/><path d="M1212 778l116-96 116 96" fill="none" stroke="#12383d" stroke-width="20" stroke-linejoin="round"/><path d="M1276 730v-70h30v46z" fill="#12383d"/><path d="M1308 780a20 20 0 0 1 40 0v36h-40z" fill="#ffe08a"/>
+<g fill="#12383d"><rect x="1000" y="798" width="20" height="150" rx="7"/><rect x="1064" y="812" width="20" height="140" rx="7"/></g><path d="M1010 812q34 40 64 12" fill="none" stroke="#e6cfae" stroke-width="5"/>
+<path class="w2" d="" data-w="862,18" fill="#187c7e"/></g>
+</svg>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wick" viewBox="0 0 200 220"><path d="M66 200v-22h24v22zM110 200v-22h24v22z" fill="#12383d"/><path d="M58 122q42-26 84 0l18 66q-60 18-120 0z" fill="#ffc94f"/><path d="M112 114q20 2 30 8l18 66q-22 7-44 8 12-40-4-82z" fill="#dc9a35"/><circle cx="96" cy="140" r="4" fill="#12383d"/><circle cx="98" cy="162" r="4" fill="#12383d"/><path d="M56 128q-22 18-20 44M144 128q24 12 30 34" stroke="#ffc94f" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="36" cy="176" r="9" fill="#f6b48c"/><circle cx="176" cy="166" r="9" fill="#f6b48c"/><ellipse cx="100" cy="86" rx="42" ry="37" fill="#f6b48c"/><path d="M118 52q26 10 24 38-4 24-26 31 12-34 2-69z" fill="#e3946d"/><path d="M52 76Q54 34 98 30q30-32 62-10-22 2-24 24 12 14 12 32-48-16-96 0z" fill="#187c7e"/><path d="M112 32q28-26 48-12-22 2-24 24 12 14 12 32-14-5-28-7 6-20-8-37z" fill="#0f5c63"/><circle cx="162" cy="21" r="10" fill="#f2573d"/><path d="M50 78q50-18 100 0" stroke="#8fd0bd" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="84" cy="95" rx="5" ry="7" fill="#12383d"/><ellipse cx="114" cy="95" rx="5" ry="7" fill="#12383d"/><path d="M93 108q6 5 12 0" stroke="#12383d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="73" cy="105" r="6" fill="#ef7d62" opacity=".6"/><circle cx="125" cy="105" r="6" fill="#ef7d62" opacity=".6"/></symbol>
+</defs></svg>
+
+<main>
+<section class="band" id="play"><div class="wrap game">
+<div><h2>Try three rooms from the game</h2><p class="intro">Bring Wick to the lighthouse with all three wicks. The tide turns after every step, so the way across is only there for a moment.</p>
+<ul class="rules">
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect y="10" width="52" height="42" rx="12" fill="#c8a06a"/><rect width="52" height="38" rx="12" fill="#f0d096"/><path d="M12 14h10M28 24h12" stroke="#c8a06a" stroke-width="4" stroke-linecap="round"/></svg><span><b>Sandbars</b> are dry only at low tide.</span></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect y="10" width="52" height="42" rx="12" fill="#7d8f8b"/><rect width="52" height="38" rx="12" fill="#c3cfc4"/><path d="M0 19h52M26 0v19M14 19v19" stroke="#7d8f8b" stroke-width="3"/></svg><span><b>Walkways</b> flood at high tide.</span></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><rect y="10" width="52" height="42" rx="12" fill="#a83822"/><rect width="52" height="38" rx="12" fill="#ee6a4d"/><path d="M8 12q9 9 18 0 9 9 18 0M8 25q9 9 18 0 9 9 18 0" stroke="#a83822" stroke-width="3" fill="none"/></svg><span><b>Rooftops</b> always stay dry, so wait there.</span></li>
+</ul><p class="intro">Tap a tile, use the buttons or press the arrow keys. A white ring marks each tile that will be dry after your next step.</p></div>
+<div class="case" id="case" tabindex="0" role="group" aria-label="Tidewick puzzle. Arrow keys move, space waits, U undoes, R restarts.">
+<div class="top"><div class="rooms" id="rooms"></div><span id="count"></span><button class="ic" id="snd" type="button" aria-pressed="true">Sound on</button></div>
+<div class="screen"><svg id="board" role="img" aria-label="Puzzle room"></svg><div class="over" id="over" hidden><h3 id="oh"></h3><p id="op"></p><div id="ob"></div></div></div>
+<div class="tide"><b id="say" aria-live="polite"></b><div class="pips" id="pips" aria-hidden="true"></div></div>
+<div class="pad"><button type="button" data-m="L" id="bL" aria-label="Move left">←</button><button type="button" data-m="U" id="bU" aria-label="Move up">↑</button><button type="button" data-m="D" id="bD" aria-label="Move down">↓</button><button type="button" data-m="R" id="bR" aria-label="Move right">→</button><button type="button" class="wide" data-m="W" id="bW">Wait</button>
+<button type="button" class="alt wide" id="undo">Undo</button><button type="button" class="alt wide" id="again">Restart</button><button type="button" class="alt wide" id="hint">Hint</button></div>
+</div></div></section>
+
+<section class="band" id="tide"><div class="wrap"><h2>One street, three tides</h2><p class="intro">The water moves low, middle, high, middle, then low again. You can always see what comes next. The puzzle is being in the right place when it arrives.</p>
+<div class="three"><div><svg data-t="0" role="img" aria-label="The street at low tide"></svg><h3>Low tide</h3><p>Everything is walkable for a single step. Cross the sandbars now.</p></div><div><svg data-t="1" role="img" aria-label="The street at middle tide"></svg><h3>Middle tide</h3><p>Sandbars are gone. Walkways and rooftops still hold.</p></div><div><svg data-t="2" role="img" aria-label="The street at high tide"></svg><h3>High tide</h3><p>Only rooftops are left. Wait here for the water to turn.</p></div></div></div></section>
+
+<section class="band" id="cast" data-scene><svg class="under" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g data-d=".22"><path d="M-60 1300V560l90-70 90 70v-60h110v90l80-60 80 60v-150l70-70 70 70v170h120v-80l90-70 90 70v60h100V470l80-70 80 70v100l90-60 100 60v730z" fill="#136770"/></g><g data-d=".08"><path d="M-60 1300V730l110-80 110 80v60h120v-110l90-80 90 80v110h300v-60l100-80 100 80v60h110V690l100-90 110 90v610z" fill="#0d545b"/></g><g data-d="-.1" fill="#2f9791"><path d="M700 170q34-26 66 0l22-15v32l-22-15q-32 26-66-2zM800 220q26-20 50 0l17-12v26l-17-12q-24 20-50-2zM1190 120q34-26 66 0l22-15v32l-22-15q-32 26-66-2z"/></g><g data-d="-.28" fill="#57b9b0"><path d="M1080 230q-46-34-88 0l-30-20v42l30-20q42 34 88-2zM960 300q-30-22-58 0l-20-13v28l20-13q28 22 58-2z"/></g></svg><div class="wrap"><h2>Who still lives here</h2><p class="intro">The city went under forty years ago. Not everyone moved out.</p>
+<div class="cast" id="castlist"></div></div></section>
+
+<section class="band" id="places"><div class="wrap"><h2>Three districts to relight</h2><p class="intro">Each district ends at a lighthouse, and each one bends the tide its own way.</p>
+<div class="places">
+<figure data-scene><svg viewBox="0 0 700 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="700" height="760" fill="#ffc58f"/><g data-d=".16"><circle cx="500" cy="170" r="90" fill="#fff0cf"/></g><g data-d=".09"><path d="M0 330l70-60 60 60V230l70-70 70 70v90l60-50 60 50v-70l80-70 80 70v80l70-60 80 60v700H0z" fill="#e88b6c"/></g><g data-d=".03">
+<path d="M-40 960V391l130-101 90 70v600zM520 960V330l90-80 130 116v594z" fill="#8f4a4a"/><path d="M-40 391l130-101 90 70v18H-40zM520 330l90-80 130 116v-18H520z" fill="#5f3039"/><g fill="#ffe08a"><path d="M36 420h34v52H36zM108 420h34v52h-34zM560 400h34v52h-34zM630 400h34v52h-34z"/></g><g fill="#6f3a42"><path d="M36 510h34v52H36zM108 510h34v52h-34zM560 490h34v52h-34z"/></g>
+<path d="M180 400Q350 500 520 390" fill="none" stroke="#12383d" stroke-width="4"/><g id="flags"></g></g><g data-d="-.05">
+<path d="M180 960v-260h70v-44h70v-44h70v-44h130v392z" fill="#e6cfae"/><path d="M180 700h70v12h-70zM250 656h70v12h-70zM320 612h70v12h-70zM390 568h130v12H390z" fill="#fff3df"/>
+<path d="M200 700v-70M340 612v-66" stroke="#6b3b32" stroke-width="6"/><path d="M150 636q50-60 100 0z" fill="#187c7e"/><path d="M200 606q20 6 25 30h25q-20-30-50-30z" fill="#0f5c63"/><path d="M290 552q50-60 100 0z" fill="#fff3df"/><path d="M340 522q20 6 25 30h25q-20-30-50-30z" fill="#e8c6a2"/><use href="#wick" x="424" y="476" width="84" height="96"/></g></svg><figcaption><h3>Market Steps</h3><p>A staircase of stalls. The sellers left their boats, and you can push them.</p></figcaption></figure>
+<figure data-scene><svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="520" height="300" fill="#2f9791"/><g data-d=".16"><circle cx="110" cy="80" r="44" fill="#d7efd9"/></g><g data-d=".08"><path d="M0 210l60-40 60 40 80-60 80 60 80-40 80 40 80-50v380H0z" fill="#187c7e"/></g><g data-d="-.04"><path d="M170 500V120l90-90 90 90v380z" fill="#e6cfae"/><path d="M260 30l90 90v380h-70q30-330-20-470z" fill="#c9a784"/><path d="M200 230v-70a60 60 0 0 1 120 0v70z" fill="#12383d"/><path d="M260 106v18" stroke="#ffe08a" stroke-width="6"/><path d="M226 196q2-70 34-72 32 2 34 72l12 14h-92z" fill="#ffb84d"/><path d="M264 124q28 6 30 72l12 14h-34q12-44-8-86z" fill="#d9862b"/><circle cx="260" cy="216" r="10" fill="#ffe08a"/><path d="M150 122L260 14l110 108" fill="none" stroke="#e2503a" stroke-width="16" stroke-linejoin="round"/></g></svg><figcaption><h3>Bell Quarter</h3><p>Ring a bell and the tide skips a turn. So does everything hunting you.</p></figcaption></figure>
+<figure data-scene><svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="520" height="300" fill="#0f5c63"/><path d="M60 300V150Q260-40 460 150v150z" fill="#8fd0bd"/><path d="M290 58q100 14 170 92v150H330q30-140-40-242z" fill="#5fae9f"/><g fill="none" stroke="#fff3df" stroke-width="7"><path d="M60 300V150Q260-40 460 150v150M60 160h400M60 230h400M160 300V86M260 300V56M360 300V86"/></g><g fill="#187c7e"><path d="M110 300q-50-70 6-120 36 60-6 120zM210 300q-60-90 0-160 50 80 0 160zM400 300q-46-80 10-130 40 70-10 130z"/></g><path d="M310 300V200" stroke="#187c7e" stroke-width="7"/><g fill="#ff8f70"><circle cx="292" cy="190" r="16"/><circle cx="328" cy="190" r="16"/><circle cx="310" cy="172" r="16"/><circle cx="310" cy="208" r="16"/></g><circle cx="310" cy="190" r="10" fill="#ffe08a"/></svg><figcaption><h3>Glasshouse Row</h3><p>Plants grow at high tide and make new bridges once the water drops.</p></figcaption></figure>
+</div></div></section>
+
+<section class="band" id="news" data-scene><div class="wrap end">
+<div><h2>Hear when the demo is out</h2><p class="intro">One email for the demo and one for launch.</p>
+<form id="form" novalidate><label for="mail">Email address</label><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light" type="submit">Tell me</button></form><p id="msg" role="status"></p></div>
+<div><h3 style="margin-bottom:14px">Fact sheet</h3><dl><dt>Genre</dt><dd>Turn-based puzzle adventure</dd><dt>Players</dt><dd>One</dd><dt>Platforms</dt><dd>PC, Mac, iOS and Android</dd><dt>Release</dt><dd>2027</dd><dt>Controls</dt><dd>Touch, keyboard or gamepad</dd><dt>Accessibility</dt><dd>No timers, unlimited undo, hints</dd></dl></div></div>
+<svg class="bed" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g data-d=".16"><path d="M-20 70q220-74 470-24t560-30 460 30v300H-20z" fill="#0f5c63"/></g><g data-d=".07"><path d="M-20 90q200-50 400-16t420-10 660 6v300H-20z" fill="#b97f52"/></g><path d="M-20 118q260-34 540-8t940-10v300H-20z" fill="#d9a06b"/><g stroke="#2f9791" stroke-width="9" stroke-linecap="round" fill="none"><path d="M180 104q-22-30 0-56t0-40M206 104q18-26 2-52M1220 100q22-30 0-54t2-42M1194 100q-18-26-2-46"/></g><polygon points="646,67 650,87 670,93 652,103 652,123 637,110 618,116 626,98 614,81 634,83" fill="#f2573d" stroke="#f2573d" stroke-width="9" stroke-linejoin="round"/><path d="M880 104q4-44 48-44t48 44z" fill="#fff3df"/><path d="M928 60v44M928 60l-28 44M928 60l28 44" stroke="#e8c6a2" stroke-width="4"/></svg></section>
+</main>
+<footer><span>Tidewick</span><span>Sample game: name, story, platforms and dates are placeholders to replace.</span></footer>
+<div class="rope" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M8 9a8 8 0 0 1 16 0" fill="none" stroke="#12383d" stroke-width="3"/><path d="M6 10h20l3 22H3z" fill="#ffe08a"/><path d="M16 14c6 6 4 14 0 14s-6-8 0-14" fill="#e2503a"/><path d="M4 10h24M2 34h28" stroke="#12383d" stroke-width="5" stroke-linecap="round"/></svg></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), T=[0,1,2,1], NAMES=['low','middle','high'];
+/* rooms: . deep water, 0 sandbar, 1 walkway, 2 rooftop. s start, e lighthouse, k wicks (cell numbers). Every room is solvable; par is the shortest route. */
+const ROOMS=[
+ {rows:['21221','11001','2201.','2210.','10200'],s:22,e:2,k:[12,15,16]},
+ {rows:['2210.1','21.000','10121.','111110','120221','2112.1'],s:30,e:0,k:[10,18,20]},
+ {rows:['121.22','2..101','11.010','.12020','002221','22.011','222.11'],s:37,e:1,k:[0,4,26]}];
+ROOMS.forEach(r=>{r.w=r.rows[0].length;r.h=r.rows.length;r.g=[...r.rows.join('')].map(c=>c==='.'?-1:+c)});
+const CW=64,CH=52,UP=16,TOP=104;
+const tops=['#f0d096','#c3cfc4','#ee6a4d'],fronts=['#c8a06a','#7d8f8b','#a83822'];
+const marks=['<path d="M12 16h10M36 34h13M20 40h7" stroke="#d3ad74" stroke-width="4" stroke-linecap="round"/>','<path d="M2 26h60M32 2v24M18 26v24M46 26v24" stroke="#9fb0a8" stroke-width="3"/>','<path d="M6 12q9 8 17 0t17 0 17 0M6 26q9 8 17 0t17 0 17 0M6 40q9 8 17 0t17 0 17 0" stroke="#cb4a30" stroke-width="3" fill="none"/>'];
+const lantern='<ellipse cx="32" cy="38" rx="15" ry="5" opacity=".25"/><path d="M24 8a8 8 0 0 1 16 0" fill="none" stroke="#12383d" stroke-width="3"/><path d="M22 10h20l3 24H19z" fill="#ffe08a" stroke="#12383d" stroke-width="3"/><path d="M32 14c7 7 4 16 0 16s-7-9 0-16" fill="#e2503a"/>';
+const tower='<ellipse cx="32" cy="42" rx="25" ry="7" opacity=".25"/><path d="M22-22h20l7 62H15z" fill="#fff3df"/><path d="M20-6h24l2 15H18zM17 22h30l2 14H15z" fill="#e2503a"/><path class="lamp" d="M23-40h18v18H23z" fill="#8aa39c"/><path d="M19-38q13-19 26 0z" fill="#b93f2b"/><path d="M18-21h28" stroke="#12383d" stroke-width="5" stroke-linecap="round"/><path d="M27 40V28a5 5 0 0 1 10 0v12z" fill="#12383d"/>';
+const draw=(r,live)=>{let o='';
+ r.g.forEach((h,i)=>{const x=i%r.w*CW,y=TOP+(i/r.w|0)*CH,l=Math.max(h,0)*UP;
+  o+=`<g class="cell" data-i="${i}" transform="translate(${x} ${y})">`;
+  if(h>=0)o+=`<g transform="translate(0 ${-l})"><rect y="10" width="64" height="150" fill="${fronts[h]}"/><rect width="64" height="52" rx="5" fill="${tops[h]}" stroke="${fronts[h]}" stroke-opacity=".55" stroke-width="2"/>${marks[h]}</g>`;
+  o+=`<g class="water" data-h="${h}"><rect width="64.5" height="160" fill="${h<0?'#0f6a70':'#17858a'}"/><path d="M10 14q7-6 14 0t14 0M30 34q7-6 14 0t14 0" stroke="#57b9b0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+  if(live)o+=`<ellipse class="dot" cx="32" cy="${26-l}" rx="20" ry="14" fill="none" stroke="#fff" stroke-width="4" opacity="0"/>`;
+  if(r.k.includes(i))o+=`<g class="item" data-k="${i}"><g transform="translate(0 ${-l})">${lantern}</g></g>`;
+  if(i===r.e)o+=`<g transform="translate(0 ${-l})">${tower}</g>`;
+  o+='</g>'});
+ return o};
+const flood=(svg,t)=>svg.querySelectorAll('.water').forEach(w=>{const h=+w.dataset.h;w.style.transform=`translateY(${8-t*UP}px)`;w.style.opacity=h<0?1:h<t?.84:0});
+const box=(svg,r)=>svg.setAttribute('viewBox',`0 0 ${r.w*CW} ${TOP+r.h*CH+6}`);
+
+document.querySelectorAll('.three svg').forEach(s=>{const r=ROOMS[0];box(s,r);s.innerHTML=draw({...r,k:[]});flood(s,+s.dataset.t)});
+
+/* game state is just the room and the moves made in it, so undo and restore replay them */
+let S={room:0,path:'',done:[],mail:''},hint='';
+const DIR={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0],W:[0,0]};
+const step=(r,p,m)=>{const x=p.c%r.w+DIR[m][0],y=(p.c/r.w|0)+DIR[m][1];if(x<0||y<0||x>=r.w||y>=r.h)return null;
+ const c=y*r.w+x;if(r.g[c]<0)return null;const t=(p.t+1)%4,wet=r.g[c]<T[t],k=r.k.indexOf(c);
+ return{c,t,m:!wet&&k>=0?p.m|1<<k:p.m,wet}};
+const won=(r,p)=>p.c===r.e&&p.m===7&&!p.wet;
+const at=()=>{const r=ROOMS[S.room];let p={c:r.s,t:0,m:0,wet:false};for(const m of S.path)p=step(r,p,m)||p;return p};
+const solve=(r,from)=>{const key=p=>p.c*64+p.t*8+p.m,seen=new Set([key(from)]);let q=[[from,'']];
+ while(q.length){const nx=[];for(const[p,s]of q){if(won(r,p))return s;for(const m in DIR){const n=step(r,p,m);if(!n||n.wet||seen.has(key(n)))continue;seen.add(key(n));nx.push([n,s+m])}}q=nx}return null};
+ROOMS.forEach(r=>r.par=solve(r,{c:r.s,t:0,m:0}).length);
+
+let ac,sound=true;
+const tone=(f,g,d,v=.12,type='sine',w=0)=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
+
+const board=$('board');
+const load=()=>{const r=ROOMS[S.room];box(board,r);board.innerHTML=draw(r,true)+'<g id="hero"><use href="#wick" x="4" y="-36" width="56" height="66"/></g>';show()};
+const show=()=>{const r=ROOMS[S.room],p=at(),win=won(r,p),over=win||p.wet,left=3-[0,1,2].filter(b=>p.m>>b&1).length;
+ flood(board,T[p.t]);
+ board.querySelectorAll('.dot').forEach((d,i)=>{const m=Object.keys(DIR).find(m=>{const n=step(r,p,m);return n&&n.c===i&&!n.wet});d.setAttribute('opacity',m&&!over?1:0);d.setAttribute('stroke',hint&&m===hint?'#ffe08a':'#fff');d.setAttribute('stroke-width',hint&&m===hint?9:4)});
+ board.querySelectorAll('.item').forEach(e=>{const got=p.m>>r.k.indexOf(+e.dataset.k)&1;e.style.opacity=got?0:1;e.style.transform=got?'translateY(-26px)':''});
+ board.querySelector('.lamp').setAttribute('fill',left?'#8aa39c':'#ffe08a');
+ const h=$('hero');h.style.transform=`translate(${p.c%r.w*CW}px,${TOP+(p.c/r.w|0)*CH-r.g[p.c]*UP+(p.wet?14:0)}px)`;h.style.opacity=p.wet?.55:1;
+ $('count').textContent=`${S.path.length} step${S.path.length===1?'':'s'}`;
+ $('pips').innerHTML=[0,1,2,3].map(i=>`<span><i style="--h:${[18,52,88][T[(p.t+i)%4]]}%"></i>${i?i===1?'Next':'':'Now'}</span>`).join('');
+ $('say').textContent=win?`Room ${S.room+1} is lit.`:hint==='-'?'No way through from here. Undo a step or two.':hint?`Hint: ${{U:'go up',D:'go down',L:'go left',R:'go right',W:'wait here'}[hint]}.`:left?`${left} wick${left>1?'s':''} to find. The next tide is ${NAMES[T[(p.t+1)%4]]}.`:'All wicks found. Get to the lighthouse.';
+ $('over').hidden=!over;
+ if(win){if(!S.done.includes(S.room))S.done.push(S.room);const best=S.path.length===r.par,last=S.room===ROOMS.length-1;$('oh').textContent=best?'Lit in the fewest steps':'The lamp is lit';$('op').textContent=best?`${r.par} steps. Nobody can do it in less.`:`${S.path.length} steps. The shortest way is ${r.par}.`;$('ob').innerHTML=`<button class="btn light" type="button" data-o="${last?'again':'next'}">${last?'Play again':'Next room'}</button>${best?'':last?'':'<button class="btn" type="button" data-o="again">Try for fewer</button>'}`}
+ else if(p.wet){$('oh').textContent='The tide got you';$('op').textContent='That tile went under as you stepped.';$('ob').innerHTML='<button class="btn light" type="button" data-o="undo">Undo that step</button>'}
+ $('undo').disabled=$('again').disabled=!S.path;
+ $('rooms').innerHTML=ROOMS.map((_,i)=>`<button type="button" id="room${i}" data-r="${i}" aria-pressed="${i===S.room}" class="${S.done.includes(i)?'done':''}" aria-label="Room ${i+1}">${i+1}</button>`).join('')};
+const move=m=>{const r=ROOMS[S.room],p=at();if(p.wet||won(r,p))return;const n=step(r,p,m);hint='';if(!n){show();$('say').textContent='Too deep to go that way.';tone(150,110,.12);return}
+ S.path+=m;show();
+ if(n.wet)tone(420,70,.55,.16);else if(won(r,n))[392,494,587,784].forEach((f,i)=>tone(f,f,.4,.12,'triangle',i*.12));else if(n.m!==p.m){tone(660,660,.16,.12,'triangle');tone(990,990,.3,.1,'triangle',.1)}else tone(300-T[n.t]*50,190,.11)};
+const act={undo(){S.path=S.path.slice(0,-1);hint='';show()},again(){S.path='';hint='';show()},next(){S.room++;S.path='';hint='';load()},
+ hint(){const r=ROOMS[S.room],p=at();if(p.wet||won(r,p))return;hint=(solve(r,p)||'-')[0];show()}};
+['undo','again','hint'].forEach(i=>$(i).addEventListener('click',act[i]));
+document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)move(b.dataset.m)});
+$('ob').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){act[b.dataset.o]();$('case').focus({preventScroll:true})}});
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;S.room=+b.dataset.r;S.path='';hint='';load();$('room'+S.room).focus()});
+board.addEventListener('click',e=>{const g=e.target.closest('.cell');if(!g){move('W');return}const r=ROOMS[S.room],c=at().c,i=+g.dataset.i,m=Object.keys(DIR).find(m=>{const x=c%r.w+DIR[m][0],y=(c/r.w|0)+DIR[m][1];return x>=0&&x<r.w&&y*r.w+x===i});if(m)move(m)});
+$('case').addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];if(m){e.preventDefault();move(m)}else if(e.key===' '&&e.target===$('case')){e.preventDefault();move('W')}else if(e.key==='u')act.undo();else if(e.key==='r')act.again()});
+$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)});
+
+/* cast */
+const CAST=[
+['Wick','Keeper, aged eleven. Took the job because nobody else could reach the lamps by boat.','#ff9e7c','<use href="#wick" x="60" y="48" width="180" height="200"/>',[440,660]],
+['Mudge','A hermit crab in a teapot. Sells maps, most of them of places that are still there.','#ffe08a','<path d="M72 232q-24-10-34-34M88 242q-18 4-32-4M228 232q24-10 34-34M212 242q18 4 32-4" stroke="#e2503a" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M216 130q56-8 46 36-8 34-50 34" fill="none" stroke="#187c7e" stroke-width="16"/><path d="M94 150q-34 0-44-42l-22 6q10 74 62 84z" fill="#187c7e"/><path d="M78 160q0-60 72-60t72 60q0 72-72 72t-72-72z" fill="#2f9791"/><path d="M172 103q50 10 50 57 0 72-72 72 50-40 22-129z" fill="#187c7e"/><path d="M104 104q46-34 92 0z" fill="#fff3df"/><circle cx="150" cy="80" r="10" fill="#e2503a"/><path d="M96 236q0-46 54-46t54 46q-54 22-108 0z" fill="#e2503a"/><path d="M130 200v-28M170 200v-28" stroke="#e2503a" stroke-width="7"/><circle cx="130" cy="166" r="13" fill="#fff"/><circle cx="170" cy="166" r="13" fill="#fff"/><circle cx="133" cy="168" r="6" fill="#12383d"/><circle cx="173" cy="168" r="6" fill="#12383d"/><path d="M138 220q12 8 24 0" stroke="#12383d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 214q-34-24-10-50 2 18 14 18 0-14 14-20 14 34-18 52z" fill="#b93f2b"/>',[220,330]],
+['Bellweather','The last post heron. Forty years of undelivered letters, all still sorted by street.','#8fd0bd','<path d="M140 226v32M166 226v32" stroke="#d9862b" stroke-width="7" stroke-linecap="round"/><path d="M98 170q10-52 70-48 60 8 72 78-40 34-92 26-46-12-50-56z" fill="#fff3df"/><path d="M150 136q70-6 90 64-60 24-94-14 26-20 4-50z" fill="#c9d9cf"/><path d="M122 160Q80 128 118 92q18-20 4-36" stroke="#fff3df" stroke-width="24" stroke-linecap="round" fill="none"/><circle cx="118" cy="56" r="25" fill="#fff3df"/><path d="M98 50L24 72l76 6z" fill="#ffb84d"/><path d="M100 66l-76 6 76 6z" fill="#d9862b"/><path d="M126 34q36-12 52 6-24-2-40 12z" fill="#12383d"/><circle cx="110" cy="56" r="12" fill="#fff" stroke="#12383d" stroke-width="4"/><circle cx="108" cy="57" r="4" fill="#12383d"/><path d="M122 54l20-4" stroke="#12383d" stroke-width="4"/><path d="M116 120l56 64" stroke="#8f4a4a" stroke-width="8"/><rect x="150" y="172" width="64" height="46" rx="8" fill="#b96a4a"/><path d="M150 180l32 20 32-20" fill="none" stroke="#6b3b32" stroke-width="5"/>',[700,520]],
+['The Undertow','Something long that sleeps beneath the walkways. It moves when the water does.','#187c7e','<path d="M-10 250q60-90 120-40t110-40-20-110-130 6" fill="none" stroke="#0b444c" stroke-width="62" stroke-linecap="round"/><path d="M-10 262q60-90 120-40t124-44" fill="none" stroke="#2f9791" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 24"/><path d="M36 70q4-46 60-44 46 4 48 42-4 40-54 40-50-2-54-38z" fill="#0b444c"/><path d="M42 82q44 20 96-2-10 28-48 28-38-2-48-26z" fill="#2f9791"/><path d="M54 86l8 12 8-9 8 12 9-11 9 11 8-12 9 9 7-13" fill="none" stroke="#fff3df" stroke-width="5" stroke-linejoin="round"/><circle cx="76" cy="56" r="12" fill="#ffe08a"/><circle cx="112" cy="54" r="12" fill="#ffe08a"/><path d="M64 54h24M100 52h24" stroke="#0b444c" stroke-width="9"/>',[110,60]]];
+$('castlist').innerHTML=CAST.map((c,i)=>`<div><button type="button" id="cast${i}" aria-label="Hear ${c[0]}"><svg viewBox="0 0 300 290" aria-hidden="true"><rect width="300" height="290" fill="${c[2]}"/><g class="b">${c[3]}</g><path d="M0 256q38-14 75 0t75 0 75 0 75 0v40H0z" fill="${i===3?'#57b9b0':'#2f9791'}"/></svg></button><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+$('castlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const[a,z]=CAST[+b.id.slice(4)][4];tone(a,z,.25,.14,'triangle');tone(z,a,.25,.12,'triangle',.18)}});
+
+/* hero scenery */
+document.querySelectorAll('[data-w]').forEach(p=>{const[y,a]=p.dataset.w.split(',').map(Number);let d=`M-260 ${y}`;for(let x=-260;x<2000;x+=120)d+=`q30 ${-a} 60 0t60 0`;p.setAttribute('d',d+'V1500H-260z')});
+const city=(id,y,col,sh,n,seed)=>{let o='',x=-30,s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647;while(x<1470){const w=70+rnd()*70,h=n+rnd()*n,t=y-h,f=rnd();o+=`<path d="M${x} ${y+90}V${t}${f>.35?`l${w/2} ${-w*.42}l${w/2} ${w*.42}`:`h${w}`}V${y+90}z" fill="${col}"/><path d="M${x+w*.62} ${y+90}V${t+4}H${x+w}V${y+90}z" fill="${sh}"/>`;if(f>.5)o+=`<rect x="${x+w*.2}" y="${t+16}" width="13" height="19" rx="6" fill="#ffe9b0"/>`;x+=w+rnd()*34}$(id).innerHTML=o};
+city('farcity',690,'#f6ad8c','#ef9c7d',46,77);city('midcity',710,'#d9745f','#c4604f',34,4242);
+$('flags').innerHTML=[210,260,310,360,410,460].map((x,i)=>`<path d="M${x} ${410+[14,31,40,41,30,12][i]}h30l-15 30z" fill="${['#fff3df','#187c7e','#e2503a'][i%3]}"/>`).join('');
+/* multi-plane parallax. data-d is depth: 1 would stay fixed on screen, 0 moves with the page, below 0 is nearer than the page.
+   Scroll moves planes vertically, a mouse moves them sideways; near planes always travel further. */
+const still=matchMedia('(prefers-reduced-motion: reduce)'),scenes=[...document.querySelectorAll('[data-scene]')].map(el=>({el,hero:el.dataset.scene==='hero',planes:[...el.querySelectorAll('[data-d]')].map(p=>({p,d:+p.dataset.d}))}));
+let queued=false,mx=0,cx=0;
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
+const frame=()=>{queued=false;const vh=innerHeight;
+ document.documentElement.style.setProperty('--p',scrollY/(document.documentElement.scrollHeight-vh||1));
+ if(still.matches){scenes.forEach(s=>s.planes.forEach(q=>q.p.style.transform=''));return}
+ cx+=(mx-cx)*.09;if(Math.abs(mx-cx)<.002)cx=mx;
+ const at=scenes.map(s=>s.el.getBoundingClientRect());
+ scenes.forEach((s,i)=>{const b=at[i];if(b.bottom<-80||b.top>vh+80)return;
+  const y=s.hero?Math.max(0,-b.top+64):Math.max(-vh,Math.min(vh,vh/2-(b.top+b.height/2)));
+  s.planes.forEach(({p,d})=>p.style.transform=`translate(${(s.hero?-cx*(.62-d)*46:-cx*(.3-d)*26).toFixed(2)}px,${(y*d).toFixed(2)}px)`)});
+ if(cx!==mx)ask()};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);still.addEventListener('change',ask);
+if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;ask()},{passive:true});document.addEventListener('pointerleave',()=>{mx=0;ask()})}
+ask();
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const i=$('mail');if(!/^\S+@\S+\.\S+$/.test(i.value)){$('msg').textContent='That email address looks incomplete.';i.focus();return}i.value='';S.mail='';$('msg').textContent='This form is a preview. Your address was not saved.'});
+$('mail').addEventListener('input',e=>S.mail=e.target.value);
+const start=d=>{if(d&&ROOMS[d.room])S={room:d.room,path:String(d.path||'').replace(/[^UDLRW]/g,''),done:d.done||[],mail:d.mail||''};$('mail').value=S.mail;load()};
+const hot=window.claude?.hot;hot?.snapshot(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

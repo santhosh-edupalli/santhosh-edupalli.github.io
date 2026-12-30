@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loom & Lane winter edit</title>
+<meta name="claude:search" content="A parallax scrolling fashion and clothing website for a boutique label, built from real photographs: a boutique interior, clothing racks, dresses, tailoring, knitwear, a street-style lookbook and close-ups of linen, satin and knit fabric. Stage curtains part to open the page, each section pins while the next slides over it like a curtain, photos unveil as they arrive and the closing section is revealed underneath. Photos sit in arched frames and drift at different speeds as you scroll. Deep wine, blush and cobalt colours, like a fashion brand landing page or lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wine:#3a0c1c;--wine2:#5a1630;--blush:#f6dcd3;--rose:#e8a6a0;--acc:#3550ff;--paper:light-dark(#fff8f5,#1a0f14);--ink:light-dark(#1f1218,#f6e9ec);--mute:light-dark(#6b5660,#c2adb5);--band:light-dark(#f6dcd3,#2e1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Syne,"DM Sans",sans-serif;line-height:1.05;margin:0;letter-spacing:-.03em}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,5vw)}
+[data-s],[data-x]{will-change:transform}
+
+header{position:fixed;inset:0 0 auto;z-index:30;color:var(--blush);transition:background .3s}
+header.solid{background:rgba(42,8,20,.92);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-size:22px;font-weight:800;flex:1}
+header nav{display:flex;gap:4px}
+header nav a{text-decoration:none;padding:10px 12px;border-radius:99px;white-space:nowrap;opacity:.85}
+header nav a:hover{opacity:1;background:rgba(255,255,255,.12)}
+
+/* photo frames: the frame stays put, the photo inside drifts */
+.frame{position:relative;overflow:hidden;background:var(--band)}
+.frame img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.arch{border-radius:999px 999px 22px 22px}
+.round{border-radius:22px}
+
+/* hero */
+.hero{height:200vh;background:var(--wine);color:var(--blush)}
+.hstage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
+.hbg{position:absolute;inset:-15% 0 -15% 0}
+.hbg img{width:100%;height:100%;object-fit:cover}
+.hstage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,6,15,.82),rgba(58,12,28,.55) 45%,rgba(58,12,28,.92));z-index:1}
+.hz{position:absolute;z-index:2}
+.htxt{left:0;right:0;top:max(16vh,96px);text-align:center;padding-inline:16px}
+.htxt h1{font-size:clamp(56px,13vw,190px);font-weight:800}
+.htxt p{margin:14px auto 0;max-width:40ch;font-size:18px;opacity:.9}
+.hcard{width:clamp(130px,19vw,270px);aspect-ratio:3/4;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.hc1{left:5vw;bottom:8vh}
+.hc2{right:5vw;bottom:14vh;width:clamp(120px,16vw,230px)}
+.hc3{left:50%;bottom:-6vh;transform:translateX(-50%);width:clamp(140px,20vw,280px)}
+.cue{position:absolute;left:50%;top:calc(max(16vh,96px) + clamp(56px,13vw,190px) + 110px);transform:translateX(-50%);z-index:7;font-size:14px;opacity:.75;white-space:nowrap}
+
+.htxt{z-index:7}
+/* stage curtains: they part as you scroll */
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:5;will-change:transform;
+  background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 14%,rgba(255,220,220,.06) 52%,rgba(0,0,0,.34)),
+  repeating-linear-gradient(90deg,#5c1631 0,#7d2442 22px,#55122c 38px,#43091f 50px,#5c1631 62px);
+  box-shadow:0 0 70px rgba(0,0,0,.55)}
+.curtain.l{left:0;transform-origin:0 50%;box-shadow:inset -5px 0 0 #c9a063,0 0 70px rgba(0,0,0,.55)}
+.curtain.r{right:0;transform-origin:100% 50%;box-shadow:inset 5px 0 0 #c9a063,0 0 70px rgba(0,0,0,.55)}
+.curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,rgba(20,3,9,.55))}
+.valance{position:absolute;left:0;right:0;top:0;height:clamp(70px,13vh,120px);z-index:6;will-change:transform;
+  background:linear-gradient(#2e0613,#5c1631 70%,#4a0d25),#5c1631;
+  -webkit-mask:radial-gradient(circle at 50% 100%,transparent 0 26px,#000 27px) 0 0/64px 100% repeat-x;
+          mask:radial-gradient(circle at 50% 100%,transparent 0 26px,#000 27px) 0 0/64px 100% repeat-x;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.valance::after{content:"";position:absolute;left:0;right:0;bottom:24px;height:3px;background:#c9a063;opacity:.8}
+@media (prefers-reduced-motion:reduce){.curtain,.valance{display:none}}
+
+/* curtain stacking: each panel pins, the next one slides over it */
+#stack{position:relative;z-index:1}
+section.panel{position:sticky;top:0;transform-origin:50% 0;box-shadow:0 -26px 50px -26px rgba(20,4,10,.55)}
+.coll.panel{background:var(--paper)}
+.shade{position:absolute;inset:0;background:#12040a;opacity:0;pointer-events:none;z-index:20}
+.reveal{position:relative;z-index:0}
+.reveal.pin{position:sticky;bottom:0}
+
+/* collections */
+.coll{position:relative;overflow:hidden;padding-block:clamp(70px,10vw,140px)}
+.coll .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.coll.flip .copy{order:-1}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.trio{position:relative;aspect-ratio:1/1.05;z-index:1}
+.trio .a{position:absolute;left:4%;top:0;width:60%;height:88%}
+.trio .b{position:absolute;right:0;top:22%;width:40%;aspect-ratio:3/4;box-shadow:0 24px 50px -18px rgba(40,8,20,.5)}
+.trio .c{position:absolute;left:44%;bottom:-2%;width:30%;aspect-ratio:1;box-shadow:0 24px 50px -18px rgba(40,8,20,.5)}
+.copy{position:relative;z-index:1}
+.copy small{font-weight:700;color:var(--acc);font-size:15px}
+.copy h2{font-size:clamp(36px,5vw,52px);font-weight:800;margin:6px 0 14px}
+.copy p{margin:0 0 18px;max-width:44ch;color:var(--mute)}
+.copy ul{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.copy li{border:1px solid currentColor;border-radius:99px;padding:4px 14px;font-size:15px;opacity:.8}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+
+/* marquee */
+.mq{background:var(--acc);color:#fff;overflow:hidden;padding-block:clamp(20px,3vw,36px)}
+.mq div{white-space:nowrap;font:800 clamp(48px,9vw,128px)/1 Syne,sans-serif;letter-spacing:-.03em}
+.mq div+div{color:transparent;-webkit-text-stroke:2px #fff}
+
+/* lookbook */
+.look{background:var(--wine);color:var(--blush);padding-block:clamp(70px,9vw,130px) clamp(110px,12vw,170px);overflow:hidden}
+.look h2{font-size:clamp(36px,5vw,52px);font-weight:800}
+.look .lead{max-width:48ch;opacity:.85;margin:12px 0 40px}
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.fig{margin:0}
+.fig:nth-child(even){margin-top:90px}
+.fig .frame{aspect-ratio:2/3;background:#4a1027}
+.fig figcaption{margin-top:12px;font-weight:700;font-size:16px}
+.fig figcaption span{display:block;font-weight:400;opacity:.8;font-size:15px}
+
+/* fabrics */
+.fab{background:var(--band);padding-block:clamp(70px,9vw,130px);position:relative;overflow:hidden}
+.fab h2{font-size:clamp(36px,5vw,52px);font-weight:800;margin-bottom:44px;max-width:16ch}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.sw article{text-align:center}
+.disc{width:min(230px,62vw);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;box-shadow:0 30px 50px -20px rgba(58,12,28,.45)}
+.sw h3{font-size:24px;margin-bottom:6px}
+.sw p{margin:0 auto;max-width:30ch;color:var(--mute);font-size:16px}
+
+/* cta */
+.cta{position:relative;overflow:hidden;color:var(--blush);text-align:center;padding-block:clamp(110px,14vw,200px);background:var(--wine)}
+.cta .hbg{z-index:0}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(58,12,28,.75),rgba(34,6,15,.85));z-index:1}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(40px,7vw,52px);font-weight:800;max-width:16ch;margin:0 auto 16px}
+.cta p{max-width:44ch;margin:0 auto 28px;opacity:.9}
+footer{background:#1c050d;color:var(--blush)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;padding-block:44px}
+footer h4{margin:0 0 8px}
+footer ul{list-style:none;margin:0;padding:0;opacity:.75;line-height:2;font-size:15px}
+footer small{grid-column:1/-1;opacity:.65;font-size:13px}
+
+@media(max-width:760px){
+ header nav{display:none}
+ .coll .wrap{grid-template-columns:minmax(0,1fr)}
+ .coll.flip .copy{order:0}
+ .trio{max-width:460px;width:100%;margin:0 auto}
+ .models{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fig:nth-child(even){margin-top:50px}
+ .hc2{display:none}
+ .hc1{bottom:10vh}
+}
+</style>
+<link rel="icon" href="data:," data-all-sites><script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<header id="hdr"><div class="wrap">
+  <div class="logo">Loom &amp; Lane</div>
+  <nav><a href="#dresses">Dresses</a><a href="#tailoring">Tailoring</a><a href="#knitwear">Knitwear</a><a href="#lookbook">Lookbook</a><a href="#fabrics">Fabrics</a></nav>
+</div></header>
+
+<main id="stack">
+<section class="hero panel" aria-label="Winter edit">
+ <div class="hstage">
+  <div class="hbg" data-s="0.12"><img src="img/hero-store.jpg" alt="A boutique with rails of shirts and jackets"></div>
+  <div class="hz htxt" data-s="0.25"><h1>Loom &amp; Lane</h1><p>The winter edit: satin dresses, sharp tailoring and soft knits.</p></div>
+  <div class="hz cue" id="cue" data-s="0.25">Scroll to open the curtain</div>
+  <div class="hz hcard frame arch hc1" data-s="-0.15"><img src="img/dress-2.jpg" alt="A woman in a floral midi dress"></div>
+  <div class="hz hcard frame arch hc2" data-s="0.05"><img src="img/look-1.jpg" alt="A woman in a camel coat over an olive dress"></div>
+  <div class="hz hcard frame arch hc3" data-s="-0.3"><img src="img/hero-rack.jpg" alt="Shirts in black, white and mustard on a rack"></div>
+  <div class="curtain l" id="curL" aria-hidden="true"></div>
+  <div class="curtain r" id="curR" aria-hidden="true"></div>
+  <div class="valance" id="val" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section class="coll panel" id="dresses">
+  <div class="blob" data-s="-0.25" style="width:46vw;height:46vw;left:-12vw;top:8%;background:var(--band)"></div>
+  <div class="wrap">
+    <div class="trio">
+      <div class="frame arch a"><img data-s="0.12" src="img/dress-1.jpg" alt="A blush satin slip dress" loading="lazy"></div>
+      <div class="frame round b" data-s="-0.18"><img src="img/dress-3.jpg" alt="A terracotta shirt dress with a tie belt" loading="lazy"></div>
+      <div class="frame round c" data-s="-0.32"><img src="img/fab-satin.jpg" alt="Champagne satin in soft folds" loading="lazy"></div>
+    </div>
+    <div class="copy">
+      <small>Dresses</small>
+      <h2>Dresses that move with you</h2>
+      <p>Bias-cut satin slips, belted shirt dresses and floral midis that swing as you walk. Every one is lined and finished by hand.</p>
+      <ul><li>Satin slip</li><li>Shirt dress</li><li>Floral midi</li><li>Wrap midi</li></ul>
+      <a class="btn" href="index.html">Try dresses on</a>
+    </div>
+  </div>
+</section>
+
+<section class="mq panel" aria-hidden="true">
+  <div data-x="-0.5">Satin · Linen · Merino · Wool · Satin · Linen · Merino · Wool ·</div>
+  <div data-x="0.5">Tailoring · Knitwear · Dresses · Tailoring · Knitwear · Dresses ·</div>
+</section>
+
+<section class="coll flip panel" id="tailoring">
+  <div class="blob" data-s="-0.25" style="width:40vw;height:40vw;right:-10vw;top:5%;background:color-mix(in srgb,var(--acc) 16%,transparent)"></div>
+  <div class="wrap">
+    <div class="copy">
+      <small>Tailoring</small>
+      <h2>Sharp shoulders, easy trousers</h2>
+      <p>Blazers cut with a little room, in black, grey and windowpane check. Wear them with the matching trousers, or over jeans and a white tee.</p>
+      <ul><li>Tailored blazer</li><li>Checked blazer</li><li>Slim trousers</li></ul>
+      <a class="btn" href="index.html">Try tailoring on</a>
+    </div>
+    <div class="trio">
+      <div class="frame arch a"><img data-s="0.12" src="img/tailor-1.jpg" alt="A man in a black blazer and black shirt" loading="lazy"></div>
+      <div class="frame round b" data-s="-0.18"><img src="img/tailor-2.jpg" alt="A woman in a checked blazer and hat" loading="lazy"></div>
+      <div class="frame round c" data-s="-0.32"><img src="img/tailor-3.jpg" alt="A man in a navy blazer, white tee and trousers" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="coll panel" id="knitwear">
+  <div class="blob" data-s="-0.25" style="width:44vw;height:44vw;left:-8vw;top:18%;background:var(--band)"></div>
+  <div class="wrap">
+    <div class="trio">
+      <div class="frame arch a"><img data-s="0.12" src="img/knit-1.jpg" alt="A man in a dark cable-knit sweater" loading="lazy"></div>
+      <div class="frame round b" data-s="-0.18"><img src="img/knit-2.jpg" alt="A cream ribbed sweater" loading="lazy"></div>
+      <div class="frame round c" data-s="-0.32"><img src="img/knit-3.jpg" alt="A stack of folded knits in cream and mustard" loading="lazy"></div>
+    </div>
+    <div class="copy">
+      <small>Knitwear</small>
+      <h2>Knits for the cold months</h2>
+      <p>Cable knits, ribbed crews and chunky cardigans in cream, charcoal and mustard. Soft enough to wear next to skin.</p>
+      <ul><li>Cable crew</li><li>Ribbed sweater</li><li>Chunky cardigan</li></ul>
+      <a class="btn" href="index.html">Try knitwear on</a>
+    </div>
+  </div>
+</section>
+
+<section class="look panel" id="lookbook">
+  <div class="wrap">
+    <h2>The lookbook</h2>
+    <p class="lead">Four ways to wear the winter edit, from a city morning to a late dinner.</p>
+    <div class="models" id="models"></div>
+  </div>
+</section>
+
+<section class="fab panel" id="fabrics">
+  <div class="blob" data-s="-0.3" style="width:30vw;height:30vw;right:-6vw;top:-6vw;background:var(--rose);opacity:.5"></div>
+  <div class="wrap">
+    <h2>Fabrics you can almost feel</h2>
+    <div class="sw" id="sw"></div>
+  </div>
+</section>
+
+</main>
+
+<div class="reveal" id="reveal">
+<section class="cta">
+  <div class="hbg" data-s="0.3"><img src="img/cta.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <h2>See it on before you buy</h2>
+    <p>Open the fitting room, click any piece and watch the model wear it, or try it on your own photo.</p>
+    <a class="btn" href="index.html">Open the fitting room</a>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div><h4>Loom &amp; Lane</h4><ul><li>Clothes made to be worn often.</li></ul></div>
+  <div><h4>Shop</h4><ul><li>Dresses</li><li>Tailoring</li><li>Knitwear</li></ul></div>
+  <div><h4>Help</h4><ul><li>Size guide</li><li>Delivery and returns</li><li>Contact us</li></ul></div>
+  <small>Sample brand: the label, products and fabric details are made up. Photos from <a href="https://unsplash.com">Unsplash</a>, used under the Unsplash License.</small>
+</div></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const LOOKS=[
+  ['look-1','City morning','Camel coat over an olive slip dress','A woman in a camel coat over an olive dress'],
+  ['look-2','Late dinner','Black lace midi and a wide-brim hat','A woman in a black lace dress and hat'],
+  ['look-3','Office Monday','Grey suit, white shirt, black tie','A man in a grey suit and black tie'],
+  ['look-4','Weekend walk','Cream coat and a checked scarf','A woman in a cream coat and checked scarf']
+];
+$('#models').innerHTML=LOOKS.map((l,i)=>`<figure class="fig" data-s="${[-.06,.1,-.1,.06][i]}"><div class="frame arch"><img data-s="0.1" src="img/${l[0]}.jpg" alt="${l[3]}" loading="lazy"></div><figcaption>${l[1]}<span>${l[2]}</span></figcaption></figure>`).join('');
+
+const FAB=[
+  ['fab-linen','Washed linen','Breathable and soft from the first wear; it creases in a good way.'],
+  ['fab-satin','Silk-feel satin','A liquid drape with a soft sheen that catches the light as you move.'],
+  ['fab-knit','Chunky knit','Warm without the weight; ribbed cuffs and hems keep their shape.']
+];
+$('#sw').innerHTML=FAB.map((f,i)=>`<article><div class="disc frame" data-s="${[-.15,.1,-.2][i]}"><img data-s="0.05" src="img/${f[0]}.jpg" alt="${f[1]} close up" loading="lazy"></div><h3>${f[1]}</h3><p>${f[2]}</p></article>`).join('');
+
+/* parallax: each element moves by its distance from the viewport centre times its speed */
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const items=[...document.querySelectorAll('[data-s],[data-x]')].map(e=>({e,s:+(e.dataset.s||0),x:+(e.dataset.x||0),hero:!!e.closest('.hero'),base:getComputedStyle(e).transform}));
+items.forEach(i=>{i.p=i.e.tagName==='IMG'?(i.e.closest('.frame')||i.e.parentElement):i.e.closest('section');i.keep=i.base!=='none'&&!i.e.tagName.match(/IMG/)?i.base:''});
+let ticking=false;
+let frame=function(){
+  ticking=false;
+  const vh=innerHeight;
+  $('#hdr').classList.toggle('solid',scrollY>vh*.6);
+  for(const i of items){
+    if(still.matches){i.e.style.transform=i.keep||'';continue}
+    const r=i.p.getBoundingClientRect();
+    if(r.bottom<-300||r.top>vh+300)continue;
+    const c=i.hero?-r.top:(r.top+r.height/2-vh/2);
+    const t=i.x?`translate3d(${Math.round(c*i.x-(i.x>0?vh*.4:0))}px,0,0)`:`translate3d(0,${Math.round(c*(i.e.tagName==='IMG'?-i.s:i.s))}px,0)`;
+    i.e.style.transform=(i.keep?i.keep+' ':'')+t;
+  }
+};
+
+const clamp=v=>Math.max(0,Math.min(1,v));
+const curL=$('#curL'),curR=$('#curR'),val=$('#val'),cue=$('#cue');
+const panels=[...document.querySelectorAll('section.panel')];
+panels.forEach((p,i)=>{p.style.zIndex=i+1;const d=document.createElement('div');d.className='shade';d.setAttribute('aria-hidden','true');p.appendChild(d);p._sh=d});
+const reveals=[...document.querySelectorAll('.trio .frame,.fig .frame,.disc')];
+let nat={};
+function sizePanels(){
+  for(const p of panels)p.style.top=Math.min(0,innerHeight-p.offsetHeight)+'px';
+  const rv=$('#reveal');rv.classList.toggle('pin',rv.offsetHeight<=innerHeight);
+  // where each section starts in the normal flow, for the menu links
+  let y=0;nat={};for(const p of panels){if(p.id)nat[p.id]=y;y+=p.offsetHeight}
+}
+function curtains(){
+  const vh=innerHeight;
+  const p=still.matches?1:clamp(scrollY/(vh*.8));
+  curL.style.transform=`translateX(${(-p*102).toFixed(2)}%) scaleX(${(1-p*.35).toFixed(3)})`;
+  curR.style.transform=`translateX(${(p*102).toFixed(2)}%) scaleX(${(1-p*.35).toFixed(3)})`;
+  val.style.transform=`translateY(${(-p*110).toFixed(2)}%)`;
+  cue.style.opacity=(1-p*2.5).toFixed(2);
+  // stacking: dim and settle the panel that is being covered
+  for(let i=0;i<panels.length;i++){
+    const nx=panels[i+1],d=nx?clamp(1-nx.getBoundingClientRect().top/vh):0;
+    panels[i]._sh.style.opacity=(d*.55).toFixed(3);
+    panels[i].style.transform=still.matches||!d?'':`scale(${(1-d*.05).toFixed(4)})`;
+  }
+  // closing section: lies under the page and slides out as the page lifts off it
+  const rv=$('#reveal');
+  if(still.matches||rv.classList.contains('pin'))rv.style.transform='';
+  else{const r=rv.getBoundingClientRect(),y=parseFloat(rv.dataset.y||0),bottom=r.bottom-y,k=clamp((bottom-vh)/r.height);
+    rv.dataset.y=(-k*r.height*.6).toFixed(1);rv.style.transform=`translateY(${rv.dataset.y}px)`}
+  // photos unveil upward as they arrive
+  for(const f of reveals){
+    if(still.matches){f.style.clipPath='';continue}
+    const r=f.getBoundingClientRect(),q=clamp((vh-r.top)/(vh*.5));
+    f.style.clipPath=q>=1?'':`inset(${((1-q)*100).toFixed(1)}% 0 0 0)`;
+  }
+}
+const _frame=frame;frame=function(){_frame();curtains()};
+document.querySelectorAll('header nav a').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1);if(!(id in nat))return;
+  e.preventDefault();scrollTo({top:nat[id],behavior:still.matches?'auto':'smooth'});
+}));
+const ro=new ResizeObserver(()=>{sizePanels();req()});
+panels.forEach(p=>ro.observe(p));ro.observe($('#reveal'));
+sizePanels();
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+still.addEventListener?.('change',req);
+frame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninefold clothing</title>
+<meta name="description" content="A clothing shop built around cloth. Draw a real-time curtain, follow one camera move past six figures, turn each look in its own film set, and shop knitwear, denim and fleece piece by piece. Interactive online store concept.">
+<meta name="claude:search" content="A clothing shop built around cloth. Draw a real-time curtain, follow one camera move past six figures, turn each look in its own film set, and shop knitwear, denim and fleece piece by piece. Interactive online store concept.">
+<meta property="og:title" content="Ninefold clothing">
+<meta property="og:description" content="A clothing shop built around cloth. Draw a real-time curtain, follow one camera move past six figures, turn each look in its own film set, and shop knitwear, denim and fleece piece by piece. Interactive online store concept.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="film/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2374262c'/%3E%3Cg fill='%23f6e4dc'%3E%3Crect x='1' width='1' height='36' opacity='0.35'/%3E%3Crect x='5' width='2' height='36' opacity='0.6'/%3E%3Crect x='9' width='1' height='36' opacity='0.9'/%3E%3Crect x='13' width='2' height='36' opacity='0.45'/%3E%3Crect x='17' width='1' height='36' opacity='0.75'/%3E%3Crect x='21' width='2' height='36' opacity='1'/%3E%3Crect x='25' width='1' height='36' opacity='0.5'/%3E%3Crect x='29' width='2' height='36' opacity='0.7'/%3E%3Crect x='33' width='1' height='36' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E">
+<script>/* play the opening once per visit, and not for a deep link or reduced motion */
+try{if(!sessionStorage.getItem('ninefold-opened')&&!location.hash&&!location.search&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('raising')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<div id="opening" class="opening" aria-hidden="true"><div class="ostrips"></div><p>Ninefold</p></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <button id="menuOpen" class="menubtn">Menu</button>
+  <a class="logo" href="index.html">Ninefold</a>
+  <nav aria-label="Main"><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="help.html">Help</a></nav>
+  <div class="acts"><button data-sound class="sndbtn" aria-pressed="false" hidden>Sound <span>off</span></button><button data-find class="findbtn" aria-keyshortcuts="/">Search</button><button id="bagOpen" class="bagbtn">Bag <span id="bagN">0</span></button></div>
+</header>
+
+<main id="main">
+<div id="act" class="act">
+  <section class="hall" aria-label="The range, in one camera move">
+    <canvas id="filmC" role="img" aria-label="Lights come up on six figures in front of nine hanging cloths. The camera moves in, passes along the row, drops to the shoes, then rises again"></canvas>
+    <canvas id="dust" class="dust" aria-hidden="true"></canvas>
+    <i class="bars" aria-hidden="true"></i>
+    <div class="shots">
+      <div class="shot"><h2>The lights come up.</h2><p>Six looks, cut from eight cloths.</p></div>
+      <div class="shot"><h2>Enough weight to hang.</h2><p>The tee holds its own shape. The sleeve stops just above the elbow.</p><a class="link" href="product.html?p=gallery_top">Heavy tee, $54</a></div>
+      <div class="shot"><h2>Close at the neck.</h2><p>The rib runs unbroken from the collar over the shoulder.</p><a class="link" href="product.html?p=platform_top">Moss rib knit, $164</a></div>
+      <div class="shot"><h2>Slim, then full.</h2><p>Fine rib in deep red, easy through the sleeve.</p><a class="link" href="product.html?p=corner_top">Garnet knit, $156</a></div>
+      <div class="shot"><h2>One fold at the shoe.</h2><p>Cut long on purpose. The leg lands on the laces and breaks once.</p><a class="link" href="product.html?p=platform_pants">Wide cord, $142</a></div>
+      <div class="shot"><h2>Now follow them out.</h2><p>Six looks, six places. Turn each figure and see how the cloth takes the light.</p><a class="pale" href="#looks">See the looks</a></div>
+    </div>
+    <i class="thread" aria-hidden="true"></i>
+    <section id="veil" class="veil" aria-label="Ninefold">
+      <canvas id="cloth" aria-hidden="true"></canvas>
+      <p class="plainword" aria-hidden="true">Ninefold</p>
+      <div class="vcopy">
+        <div class="vsay"><h1><span class="vh">Ninefold. </span>Heavy cloth, cut wide.</h1>
+          <div class="vcta"><a id="openLooks" class="pale" href="#act">Open the curtain</a><a class="link" href="shop.html">Shop all pieces</a></div></div>
+        <div class="vcloth"><div id="swatches" class="swatches" role="group" aria-label="Change the cloth"></div><a id="clothLink" class="link" href="shop.html"></a></div>
+      </div>
+    </section>
+  </section>
+</div>
+<section id="looks" class="looks" aria-label="Looks">
+  <div class="stage" id="stage">
+    <canvas id="setC" role="application" tabindex="0" aria-label="Turn the figure"></canvas>
+    <div id="pins"></div>
+    <div class="title"><h2 id="lookName" aria-live="polite"></h2><p>Drag to turn. Tap a dot to shop the piece.</p></div>
+    <div class="track">
+      <button id="prev" class="arrow" aria-label="Previous look"><svg viewBox="0 0 24 12"><path d="M23 6H2M7 1L2 6l5 5"/></svg></button>
+      <div id="ticks" class="ticks"></div>
+      <button id="play" class="arrow" aria-label="Play looks" aria-pressed="false"><svg viewBox="0 0 12 12"><path class="p1" d="M3 1.5v9l7-4.5z"/><path class="p2" d="M3.5 2v8M8.5 2v8"/></svg></button>
+      <button id="next" class="arrow" aria-label="Next look"><svg viewBox="0 0 24 12"><path d="M1 6h21M17 1l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <aside class="panel" aria-label="In this look">
+    <div class="phead"><h2>In this look</h2></div>
+    <ul id="plist"></ul>
+    <div class="full">
+      <div class="fsum"><strong>Take the full look</strong><span><s id="was"></s> <b id="now"></b></span></div>
+      <p>Three pieces together, 10% less.</p>
+      <div class="pick"><label>Clothing <select id="szC"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
+      <label>Shoes <select id="szS"></select></label></div>
+      <button id="addLook" class="solid">Add full look to bag</button>
+    </div>
+  </aside>
+</section>
+
+<section id="pieces" class="pieces" aria-label="Pieces">
+  <div id="piecesF" class="field" aria-hidden="true"></div>
+  <div class="pinfo"><h2 id="wName"></h2><p id="wPrice"></p><button id="wView" class="link">View details</button></div>
+  <div id="arc" class="arc"></div>
+  <div class="wheelbox">
+    <div id="wheel" class="wheel" role="slider" tabindex="0" aria-label="Browse pieces" aria-valuemin="1"><canvas id="wc"></canvas></div>
+    <span>Drag the wheel</span>
+  </div>
+  <div class="quick"><div id="wSizes" class="sizes"></div></div>
+</section>
+
+<section id="about" class="about">
+  <img src="sets/close_train.webp" alt="Figure in a black puffer jacket and rust ribbed beanie, on a platform beside a lit train at night" loading="lazy" width="1600" height="900">
+  <div class="say"><h2><span id="wide">Cut wide.</span>Worn for years.</h2>
+  <p>We make a small range and keep it in stock, so the jumper you wear out can be replaced with the same one.</p>
+  <a class="solid" href="about.html">How we make it</a></div>
+</section>
+
+<section class="cloths" aria-labelledby="clothsT">
+  <div class="chead"><h2 id="clothsT">Eight cloths</h2><p>Every cloth has its own pattern. Look for it across the shop.</p></div>
+  <ul id="clothList"></ul>
+</section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><h2>Shop</h2><a href="shop.html">All pieces</a><a href="shop.html?type=top">Tops</a><a href="shop.html?type=pants">Trousers</a><a href="shop.html?type=shoes">Shoes</a><a href="shop.html?saved=1">Saved</a></div>
+    <div><h2>Ninefold</h2><a href="index.html#looks">Looks</a><a href="about.html">About</a></div>
+    <div><h2>Help</h2><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#sizes">Size guide</a><a href="help.html#fit">Find my size</a><a href="help.html#care">Care</a></div>
+    <p class="fnote">Free delivery over $200.<br>30 days to send it back.</p>
+  </div>
+  <p class="word" aria-hidden="true">Ninefold</p>
+  <small>Concept store. Products, prices and policies are samples.</small>
+</footer>
+
+<dialog id="menu" class="menu" aria-label="Menu"><button class="link" id="menuClose">Close</button><nav><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="help.html">Help</a><a href="shop.html?saved=1">Saved</a></nav><button data-sound class="link" aria-pressed="false" hidden>Sound <span>off</span></button></dialog>
+<dialog id="pd" class="pd" aria-labelledby="pdName">
+  <button class="pdclose link" id="pdClose">Close</button>
+  <figure><img id="pdImg" alt=""></figure>
+  <div class="pdinfo"><h2 id="pdName"></h2><p id="pdPrice" class="price"></p><p id="pdDesc" class="desc"></p>
+    <h3 id="pdSl">Size</h3><div id="pdSizes" class="sizes"></div>
+    <button id="pdAdd" class="solid" disabled>Select a size</button>
+    <dl id="pdSpec"></dl><a id="pdMore" class="link" href="shop.html">Full details and size guide</a></div>
+  <div class="pdfoot"><div id="pdThumbs" class="thumbs"></div>
+    <div class="step"><button id="pdPrev" class="round" aria-label="Previous piece"><svg viewBox="0 0 24 12"><path d="M23 6H2M7 1L2 6l5 5"/></svg></button><span id="pdN"></span><button id="pdNext" class="round" aria-label="Next piece"><svg viewBox="0 0 24 12"><path d="M1 6h21M17 1l5 5-5 5"/></svg></button></div></div>
+</dialog>
+<dialog id="bag" class="bag" aria-labelledby="bagT">
+  <div class="bhead"><h2 id="bagT">Your bag</h2><button class="link" id="bagClose">Close</button></div>
+  <ul id="bagList"></ul>
+  <div class="bfoot" id="bfoot"><p><span>Subtotal</span><b id="sub"></b></p><p id="ship" class="ship"></p><i class="meter" id="meter" aria-hidden="true"></i><button class="solid" id="checkout">Checkout</button><p id="coMsg" role="status" class="ship"></p></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/data.js"></script><script src="js/cloth.js"></script><script src="js/graphic.js"></script><script src="js/site.js"></script><script src="js/find.js"></script><script src="js/sets.js"></script><script src="js/opening.js"></script><script src="js/home.js"></script><script src="js/sound.js"></script>
+</body>
+</html>

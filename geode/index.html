@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vug geode shop</title>
+<meta name="claude:search" content="A landing page for a sample geode shop where a 3D stone is the O in a giant ROCK. Press and hold to crack it open: the letters fly apart and colour floods the screen. Switch between amethyst, celestine and quartz, scroll past three stones photographed in daylight on coloured paper, slide a Mohs scale to scratch slabs of each crystal, grow a geode from hollow to crystals and fly inside it, slide a cutaway across an unopened stone while reading how to choose one, and end on the word vug filled with live crystals. Optional sound, pictures when 3D is unavailable, chunky lettering, WebGL.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hold a rock until it breaks. See what is inside amethyst, celestine and quartz geodes, how they grow, how hard they are, and how to pick a good one before it is opened.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 2l14 1 8 11-3 12-12 5-12-5L1 13z' fill='%23746355'/%3E%3Cpath d='M10 7l11 1 5 7-3 8-8 3-8-4-2-8z' fill='%23efeaf2'/%3E%3Cpath d='M12 10l8 1 3 5-3 5-5 1-5-3-1-5z' fill='%236a1fd0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e9b71c">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dela-gothic-one.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk.woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="script" href="lib/three-r128.min.js">
+<script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<a class="skip" href="#stones">Skip to the stones</a>
+<header class="bar-top">
+  <a class="mark" href="#top" aria-label="Vug, back to the top">Vug</a>
+  <nav class="links" aria-label="Page"></nav>
+  <button id="sound" aria-pressed="false">Sound <span>off</span></button>
+  <button id="menu" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog id="sheet" aria-label="Menu"><form method="dialog"><button>Close</button></form><nav aria-label="Menu"></nav><div class="shelf" role="group" aria-label="Go to a stone"></div></dialog>
+<div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="fill" cx="50" cy="50" r="46" pathLength="1"/></svg><span>Hold</span></div>
+<main>
+<section class="hero" id="top">
+ <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&scrollY<80){const h=document.querySelector('.hero');h.classList.add('film','dim','wait','intro');setTimeout(()=>{if(h.classList.contains('wait'))h.classList.remove('film','dim','wait','intro')},8000)}</script>
+  <div class="wipe"></div><div class="dusk"></div><div class="flood"></div><div class="spell" aria-hidden="true"><small>It looks like a</small><b data-c="R">R<i>R</i></b><b data-c="C">C<i>C</i></b><b data-c="K">K<i>K</i></b></div><div class="poster" aria-hidden="true"></div><div class="scrim"></div>
+  <i class="bar top"></i><i class="bar end"></i>
+  <div></div>
+  <div id="stage"><div id="msg">Fetching the stone</div><noscript><style>#msg,.ctl{display:none}</style>This page needs JavaScript to draw the stones.</noscript></div>
+  <div class="foot">
+    <div aria-live="polite"><h1 id="title">It looks like a rock.</h1><p id="line">Press and hold until it gives. Nobody has seen the inside of this one.</p></div>
+    <div class="ctl">
+      <div class="act"><button id="hold" disabled><i></i><span>Hold to open</span></button><button id="zoom" hidden>Look closer</button></div>
+      <div class="pick" role="group" aria-label="Choose a stone"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stones"><div class="in">
+  <h2 class="sweep">Three stones on the bench</h2>
+  <div class="rows"></div>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+  <div class="knock">
+   <h2 class="sweep">Which one can take a knock?</h2>
+   <div><p class="lead">Drag the line along the scale, or pick something from around the house. It scratches every stone whose slab stops short of it.</p>
+   <div class="tools" role="group" aria-label="Scratch the stones with"></div></div>
+   <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="scale">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="lanes"></div>
+    <input id="hard" type="range" min="0" max="10" step="0.5" value="3.5" aria-label="Hardness of the thing doing the scratching, on the Mohs scale">
+  </div>
+</div></section>
+
+<section class="band" id="form"><div class="pin">
+  <i class="bar top"></i><i class="bar end"></i>
+  <canvas id="grow" role="img" aria-label="A hollow in rock that is lined with agate bands, fills with crystals, then is seen from inside as you scroll"></canvas>
+  <div class="in">
+  <h2 class="sweep">A geode is a hole that filled slowly</h2>
+  <ol class="steps">
+    <li><h3>A space is left behind</h3><p>In lava it is a gas bubble, trapped as the rock cools. In mudstone or limestone it is often a nodule that later dissolved.</p></li>
+    <li><h3>Water seeps through</h3><p>Groundwater carries dissolved minerals into the hollow and leaves a thin layer on the wall, again and again.</p></li>
+    <li><h3>Crystals grow inward</h3><p>With room to spare, they grow points toward the centre. Growth stops when the water does, which is why most geodes stay hollow.</p></li>
+  </ol></div>
+</div></section>
+
+<section class="band" id="choose"><div class="in two">
+  <h2 class="sweep">How to pick a good one before it’s opened</h2>
+  <div class="look"><canvas id="scan" width="800" height="800" role="img" aria-label="An unopened stone with part of its shell cut away, showing the crystals inside"></canvas>
+  <p class="hint" aria-live="polite"></p></div>
+  <dl>
+    <div><dt>Weigh it in your hand</dt><dd>If it feels light for its size, there is probably a hollow inside. A heavy one may be solid all the way through.</dd></div>
+    <div><dt>Shake it next to your ear</dt><dd>A faint rattle can be loose crystal. Silence doesn’t rule a stone out.</dd></div>
+    <div><dt>Look for a lumpy skin</dt><dd>Many geodes have a knobbly surface, a little like cauliflower. Smooth stones are often just stones.</dd></div>
+    <div><dt>Open it safely</dt><dd>Wear eye protection. A chain-style pipe cutter gives a cleaner break than a hammer, because it squeezes evenly all the way round.</dd></div>
+  </dl>
+</div></section>
+
+<section id="vug" aria-labelledby="word">
+  <div class="letters"><canvas id="deep" aria-hidden="true"></canvas><h2 id="word">vug</h2></div>
+  <div class="in meaning">
+    <p class="say">A hollow in rock, lined with crystals.</p>
+    <p>The word comes from the tin mines of Cornwall, where <i lang="kw">vooga</i> meant a cave. Every stone on this page is hiding one.</p>
+  </div>
+  <div class="tray" role="group" aria-label="The three stones"></div>
+</section>
+</main>
+<footer><div class="in"><span>Vug is an invented shop, made as a sample. The geology is real.</span><a href="#top">Back to the stone</a></div></footer>
+
+<script src="js/stones.js"></script>
+<script src="js/page.js"></script>
+<script src="js/sound.js"></script>
+<script src="lib/three-r128.min.js"></script>
+<script src="js/scene.js"></script>
+</body>
+</html>

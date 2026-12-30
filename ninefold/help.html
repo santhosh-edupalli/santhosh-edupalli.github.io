@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help, Ninefold</title>
+<meta name="description" content="Size guide in centimetres and inches, delivery, returns, and how to care for each cloth.">
+<meta name="claude:search" content="Size guide in centimetres and inches, delivery, returns, and how to care for each cloth.">
+<meta property="og:title" content="Help, Ninefold">
+<meta property="og:description" content="Size guide in centimetres and inches, delivery, returns, and how to care for each cloth.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="film/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2374262c'/%3E%3Cg fill='%23f6e4dc'%3E%3Crect x='1' width='1' height='36' opacity='0.35'/%3E%3Crect x='5' width='2' height='36' opacity='0.6'/%3E%3Crect x='9' width='1' height='36' opacity='0.9'/%3E%3Crect x='13' width='2' height='36' opacity='0.45'/%3E%3Crect x='17' width='1' height='36' opacity='0.75'/%3E%3Crect x='21' width='2' height='36' opacity='1'/%3E%3Crect x='25' width='1' height='36' opacity='0.5'/%3E%3Crect x='29' width='2' height='36' opacity='0.7'/%3E%3Crect x='33' width='1' height='36' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <button id="menuOpen" class="menubtn">Menu</button>
+  <a class="logo" href="index.html">Ninefold</a>
+  <nav aria-label="Main"><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="help.html" aria-current=page>Help</a></nav>
+  <div class="acts"><button data-find class="findbtn" aria-keyshortcuts="/">Search</button><button id="bagOpen" class="bagbtn">Bag <span id="bagN">0</span></button></div>
+</header>
+
+<main id="main">
+<section class="help"><div class="hside"><h1>Help</h1><nav aria-label="Help topics"><a href="#sizes">Size guide</a><a href="#fit">Find my size</a><a href="#delivery">Delivery</a><a href="#returns">Returns</a><a href="#care">Care</a></nav></div>
+<div class="hbody">
+  <section id="sizes"><div class="hrow"><h2>Size guide</h2><div class="types" role="group" aria-label="Units"><button data-u="cm" aria-pressed="true">cm</button><button data-u="in" aria-pressed="false">inches</button></div></div>
+    <p>Measured on you, not on the garment. The width is already cut in, so take your usual size. Go down one for a closer fit.</p>
+    <figure class="bodymap"><img src="sets/measure.webp" alt="A chrome shop figure seen from the front" width="1050" height="1400" loading="lazy">
+      <svg viewBox="0 0 750 1000" role="img" aria-label="Where to measure: chest under the arms, waist at the narrowest point, hip at the widest point, inside leg from crotch to floor"><g id="tapes"></g></svg></figure>
+    <h3>Tops and trousers</h3><div class="scroll"><table id="tC"></table></div>
+    <h3>Shoes</h3><div class="scroll"><table id="tS"></table></div></section>
+  <section id="fit"><h2>Find my size</h2><p>Fill in what you know. One measurement is enough to start.</p>
+    <form id="fitF" class="fitform" novalidate>
+      <div class="fitrow"><label for="fC">Chest <em data-unit>cm</em></label><input id="fC" name="chest" inputmode="decimal" autocomplete="off" aria-describedby="fCe"><p id="fCe" class="ferr"></p></div>
+      <div class="fitrow"><label for="fW">Waist <em data-unit>cm</em></label><input id="fW" name="waist" inputmode="decimal" autocomplete="off" aria-describedby="fWe"><p id="fWe" class="ferr"></p></div>
+      <div class="fitrow"><label for="fH">Hip <em data-unit>cm</em></label><input id="fH" name="hip" inputmode="decimal" autocomplete="off" aria-describedby="fHe"><p id="fHe" class="ferr"></p></div>
+      <div class="fitrow"><label for="fF">Foot length <em data-unit>cm</em></label><input id="fF" name="foot" inputmode="decimal" autocomplete="off" aria-describedby="fFe"><p id="fFe" class="ferr"></p></div>
+      <button class="solid">Show my size</button>
+    </form><div id="fitOut" class="fitout" role="status"></div></section>
+  <section id="delivery"><h2>Delivery</h2><div class="info"><div id="days" class="days" aria-hidden="true"></div><p>Arrives on day three, four or five.</p></div>
+    <details open><summary>What does it cost?</summary><p>$12 flat. Free when your bag is $200 or more.</p></details>
+    <details><summary>How long does it take?</summary><p>3 to 5 days from the day you order.</p></details>
+    <details><summary>Do I pay delivery on a full look?</summary><p>Every full look comes to more than $200, even with 10% off, so no.</p></details></section>
+  <section id="returns"><h2>Returns</h2><div class="info"><div id="month" class="month" aria-hidden="true"></div><p>Thirty days to change your mind.</p></div>
+    <details open><summary>How long do I have?</summary><p>30 days from the day it arrives. Send it back unworn, with the tags on.</p></details>
+    <details><summary>Can I return one piece from a full look?</summary><p>Yes. The other two go back to their single price and we refund the difference.</p></details>
+    <details><summary>Can I swap for another size?</summary><p>Yes, within the same 30 days. Order the new size and return the first one.</p></details></section>
+  <section id="care"><h2>Care</h2><p>Less washing, more airing. Each cloth wants something different.</p><div id="careL"></div></section>
+</div></section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><h2>Shop</h2><a href="shop.html">All pieces</a><a href="shop.html?type=top">Tops</a><a href="shop.html?type=pants">Trousers</a><a href="shop.html?type=shoes">Shoes</a><a href="shop.html?saved=1">Saved</a></div>
+    <div><h2>Ninefold</h2><a href="index.html#looks">Looks</a><a href="about.html">About</a></div>
+    <div><h2>Help</h2><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#sizes">Size guide</a><a href="help.html#fit">Find my size</a><a href="help.html#care">Care</a></div>
+    <p class="fnote">Free delivery over $200.<br>30 days to send it back.</p>
+  </div>
+  <p class="word" aria-hidden="true">Ninefold</p>
+  <small>Concept store. Products, prices and policies are samples.</small>
+</footer>
+
+<dialog id="menu" class="menu" aria-label="Menu"><button class="link" id="menuClose">Close</button><nav><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="help.html" aria-current=page>Help</a></nav></dialog>
+
+<dialog id="bag" class="bag" aria-labelledby="bagT">
+  <div class="bhead"><h2 id="bagT">Your bag</h2><button class="link" id="bagClose">Close</button></div>
+  <ul id="bagList"></ul>
+  <div class="bfoot" id="bfoot"><p><span>Subtotal</span><b id="sub"></b></p><p id="ship" class="ship"></p><i class="meter" id="meter" aria-hidden="true"></i><button class="solid" id="checkout">Checkout</button><p id="coMsg" role="status" class="ship"></p></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/data.js"></script><script src="js/graphic.js"></script><script src="js/site.js"></script><script src="js/find.js"></script><script src="js/help.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninefold</title>
+<meta name="description" content="A single Ninefold piece: sizes, fabric, fit, care, and how it looks from every side.">
+<meta name="claude:search" content="A single Ninefold piece: sizes, fabric, fit, care, and how it looks from every side.">
+<meta property="og:title" content="Ninefold">
+<meta property="og:description" content="A single Ninefold piece: sizes, fabric, fit, care, and how it looks from every side.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="film/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2374262c'/%3E%3Cg fill='%23f6e4dc'%3E%3Crect x='1' width='1' height='36' opacity='0.35'/%3E%3Crect x='5' width='2' height='36' opacity='0.6'/%3E%3Crect x='9' width='1' height='36' opacity='0.9'/%3E%3Crect x='13' width='2' height='36' opacity='0.45'/%3E%3Crect x='17' width='1' height='36' opacity='0.75'/%3E%3Crect x='21' width='2' height='36' opacity='1'/%3E%3Crect x='25' width='1' height='36' opacity='0.5'/%3E%3Crect x='29' width='2' height='36' opacity='0.7'/%3E%3Crect x='33' width='1' height='36' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <button id="menuOpen" class="menubtn">Menu</button>
+  <a class="logo" href="index.html">Ninefold</a>
+  <nav aria-label="Main"><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="help.html">Help</a></nav>
+  <div class="acts"><button data-find class="findbtn" aria-keyshortcuts="/">Search</button><button id="bagOpen" class="bagbtn">Bag <span id="bagN">0</span></button></div>
+</header>
+
+<main id="main">
+<article id="product">
+  <div class="pshow">
+    <div class="pstage flag" id="pstage">
+      <img id="pImg" alt="" width="1100" height="1000" fetchpriority="high">
+      <div id="pBody" class="pbody" role="slider" tabindex="0" aria-label="Turn the figure" aria-valuemin="1" aria-valuemax="24" aria-valuenow="1" hidden><canvas id="pTurn"></canvas></div>
+      <div class="ptabs" role="group" aria-label="View"><button id="tPiece" aria-pressed="true">The piece</button><button id="tClose" aria-pressed="false">Up close</button><button id="tBody" aria-pressed="false">On the body</button></div>
+      <p id="pHint" class="phint" hidden>Drag to turn</p>
+    </div>
+    <div class="pbuy">
+      <a id="pBack" class="link" href="shop.html">All pieces</a>
+      <h1 id="pName"></h1><p id="pPrice" class="price"></p><p id="pDesc" class="desc"></p>
+      <div class="slab"><h2 id="pSl">Size</h2><a class="link" href="help.html#sizes">Size guide</a></div>
+      <div id="pSizes" class="sizes" role="group" aria-labelledby="pSl"></div>
+      <p id="pFit" class="fitnote" hidden></p>
+      <div class="buyrow"><button id="pAdd" class="solid" disabled>Select a size</button><button id="pSave" class="savebtn" aria-pressed="false">Save</button></div>
+      <div class="folds" id="pFolds"></div>
+    </div>
+  </div>
+  <section id="pCloth" class="pcloth" hidden aria-label="The cloth"><canvas id="pc" aria-hidden="true"></canvas><div><h2 id="pcName"></h2><p>This is how it hangs. Run your pointer or finger through it.</p></div></section>
+  <section class="with" aria-labelledby="withT"><div class="wfig"><img id="wFig" alt="" loading="lazy" width="1600" height="900"></div>
+    <div><h2 id="withT">Wear it with</h2><p id="withP"></p><ul id="withL" class="grid two"></ul><a id="withA" class="solid" href="index.html#looks">See the full look</a></div></section>
+</article>
+<div id="pStick" class="stick" hidden><span><b></b><em></em></span><button class="solid">Choose a size</button></div>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><h2>Shop</h2><a href="shop.html">All pieces</a><a href="shop.html?type=top">Tops</a><a href="shop.html?type=pants">Trousers</a><a href="shop.html?type=shoes">Shoes</a><a href="shop.html?saved=1">Saved</a></div>
+    <div><h2>Ninefold</h2><a href="index.html#looks">Looks</a><a href="about.html">About</a></div>
+    <div><h2>Help</h2><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#sizes">Size guide</a><a href="help.html#fit">Find my size</a><a href="help.html#care">Care</a></div>
+    <p class="fnote">Free delivery over $200.<br>30 days to send it back.</p>
+  </div>
+  <p class="word" aria-hidden="true">Ninefold</p>
+  <small>Concept store. Products, prices and policies are samples.</small>
+</footer>
+
+<dialog id="menu" class="menu" aria-label="Menu"><button class="link" id="menuClose">Close</button><nav><a href="index.html#looks">Looks</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="help.html">Help</a><a href="shop.html?saved=1">Saved</a></nav></dialog>
+
+<dialog id="bag" class="bag" aria-labelledby="bagT">
+  <div class="bhead"><h2 id="bagT">Your bag</h2><button class="link" id="bagClose">Close</button></div>
+  <ul id="bagList"></ul>
+  <div class="bfoot" id="bfoot"><p><span>Subtotal</span><b id="sub"></b></p><p id="ship" class="ship"></p><i class="meter" id="meter" aria-hidden="true"></i><button class="solid" id="checkout">Checkout</button><p id="coMsg" role="status" class="ship"></p></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/data.js"></script><script src="js/cloth.js"></script><script src="js/graphic.js"></script><script src="js/site.js"></script><script src="js/find.js"></script><script src="js/sets.js"></script><script src="js/product.js"></script>
+</body>
+</html>

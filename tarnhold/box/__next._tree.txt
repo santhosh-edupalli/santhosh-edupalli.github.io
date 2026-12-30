@@ -1,0 +1,7 @@
+:HL["/tarnhold/_next/static/chunks/2fp5w_q4og0q0.css","style"]
+:HL["/tarnhold/_next/static/media/b4bcbef9f06f9735-s.p.37az_hml-lcqo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tarnhold/_next/static/chunks/0oxdton5to06s.css","style"]
+:HL["/tarnhold/_next/static/chunks/04xhn_hz863ty.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"box","h":96,"c":"$Q2"}]]
+0:{"b":"qiG8KwfCdqYq5JQlOGtpG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

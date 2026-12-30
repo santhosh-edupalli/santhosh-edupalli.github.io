@@ -1,0 +1,7 @@
+Street props from Poly Haven (https://polyhaven.com), all CC0 1.0 Universal (public domain):
+  planter_box_01          "Planter Box 01"          by James Ray Cock
+  shrub_03                "Shrub 03"                by Rico Cilliers
+  metal_trash_can         "Metal Trash Can"         by GurJas Studios
+  modular_street_seating  "Modular Street Seating"  by Stuart Attenborrow
+https://creativecommons.org/publicdomain/zero/1.0/
+Converted for Neon Harbor: 1k glTF baked to one mesh per material, colour textures downsized to 512 px (normal/ARM maps dropped).

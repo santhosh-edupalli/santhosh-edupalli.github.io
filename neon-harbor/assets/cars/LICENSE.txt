@@ -1,0 +1,1 @@
+Car models: "LowPoly Cars / Realistic Car Pack" by Quaternius (quaternius.com), CC0 1.0 public domain. Converted from OBJ to glTF (JSON) with smoothed normals for the web.

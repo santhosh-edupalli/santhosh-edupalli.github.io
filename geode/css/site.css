@@ -1,0 +1,349 @@
+/* ---- The design system ----
+   Colour: each stone brings its own pair, --c while it is shut and --o once it breaks; everything else is ink, white or night.
+   Type: Dela Gothic One for names and headings, Hanken Grotesk for reading. --f-0 to --f-small, large to small.
+   Space: --s1 to --s4 inside a group; sections use the page gutter --gut.
+   Shape: controls have the one small radius --r. Pictures and slabs are cut square, like stone.
+   Light: outside a stone it is always daylight on coloured paper, with real shadows; the dark belongs to the inside of the rock. No drop shadows on controls.
+   Motion: --ease for everything that answers the visitor. Longer shots belong to the 3D and play once.
+   Every size is in rem, and the rem grows on big displays, so the page keeps its proportions from a laptop to a wall. */
+html{font-size:max(100%,min(1vw,1.85vh))}
+@font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 600;src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--f-0:clamp(2.125rem,6vw,5rem);--f-1:clamp(2.125rem,5vw,4rem);--f-2:clamp(1.75rem,4vw,2.75rem);--f-3:clamp(1.5rem,2.8vw,2.25rem);--f-lead:1.25rem;--f-small:1rem;--s1:.75rem;--s2:1rem;--s3:1.5rem;--s4:2.25rem;--r:.375rem;--top:4.25rem;--night:#060509;--gut:max(4vw,1rem);--ease:cubic-bezier(.2,.8,.2,1);--c:#e9b71c;--bar:#3b1370;--o:#3b1370;--oi:#fff;--glow:#bd7ce2;--deep:#17042f;--ink:#1d1812;--studio:radial-gradient(ellipse 58% 60% at 50% 38%,rgb(255 255 255/.42),rgb(255 255 255/.12) 55%,transparent 78%),linear-gradient(transparent 50%,rgb(0 0 0/.10) 57%,transparent 78%),radial-gradient(circle at 50% 60%,transparent 48%,rgb(0 0 0/.15) 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--c);color:var(--ink);font:1.0625rem/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:var(--f-1)}
+h2{font-size:var(--f-2)}
+h3{font-size:var(--f-lead)}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:0.25rem}
+button{font:600 1.0625rem/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cursor:pointer;min-height:3rem}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:37.5rem;display:grid;grid-template-rows:var(--top) minmax(0,1fr) auto;overflow:hidden;isolation:isolate;transition:color .35s;background:var(--studio),var(--was,var(--c))}
+.hero.lit{color:var(--oi)}
+.wipe{position:absolute;inset:0;z-index:-1;background:var(--studio),var(--c)}
+.dusk{position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--bar) 58%,#000),#08060c 72%)}
+.hero.dim{color:#fff}.wait .dusk{opacity:1}
+.dim:not(.lit) #hold{box-shadow:inset 0 0 0 2px rgb(255 255 255/.45)}
+/* Widescreen bars, and the page furniture stepping aside, while a shot plays. */
+.bar{position:absolute;left:0;right:0;height:9%;background:#000;z-index:2;pointer-events:none;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bar.top{top:0;transform-origin:top}.bar.end{bottom:0;transform-origin:bottom}
+.film .bar{transform:none}
+.hero>.foot{transition:opacity .5s}
+.film>.foot{opacity:0}
+/* The opening shot carries the title, so there are words to read from the first moment. */
+.film.intro>.foot{opacity:1}.foot p,.ctl{transition:opacity .6s}.intro :is(.foot p,.ctl){opacity:0;visibility:hidden}
+.flood{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--o) 74%,var(--glow)),var(--o) 46%,var(--deep) 100%);clip-path:circle(0 at 50% 42%)}
+#stage{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero>.foot,#stage{z-index:1}
+/* The stone's name, painted on the wall behind it. */
+.poster{position:absolute;z-index:-1;left:0;right:0;top:calc(var(--top) + 1.2vh);text-align:center;white-space:nowrap;font:400 min(calc(92vw/var(--em)),30vh)/1 "Dela Gothic One",Impact,sans-serif;color:color-mix(in srgb,var(--wall,#bd7ce2) 58%,var(--o));pointer-events:none;overflow:hidden;translate:var(--px,0) var(--py,0);-webkit-mask:linear-gradient(#000 45%,rgb(0 0 0/.25));mask:linear-gradient(#000 45%,rgb(0 0 0/.25))}
+.poster span{display:inline-block;transform:translateY(105%);transition:transform .5s var(--ease)}
+.lit .poster span{transform:none;transition:transform 1.1s var(--ease) calc(var(--i)*45ms)}
+/* The shut stone is the O in a giant ROCK. scene.js measures the letters and stands them on the stone's own floor. */
+.spell{position:absolute;inset:0;z-index:-1;pointer-events:none;visibility:hidden;color:var(--ink);transition:color .4s}
+.spelt .spell{visibility:visible}
+.spell>*{position:absolute;left:0;top:0;white-space:nowrap;font:400 1em/1 "Dela Gothic One",Impact,sans-serif;will-change:transform}
+/* Light from the crack falls across the letters, strongest next to the stone. The lit copy is painted once and only faded in. */
+.spell i{position:absolute;inset:0;font-style:normal;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle at var(--gx,50%) var(--gy,50%),var(--glow),color-mix(in srgb,var(--glow) 16%,#08060c) var(--reach,1em));opacity:0;will-change:opacity}
+.foot h1{transition:opacity .5s}.spelt:not(.lit):not(.intro) .foot h1{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scrim{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(var(--o),transparent 16%,transparent 48%,var(--o) 84%)}
+#stage:active{cursor:grabbing}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1)}
+#zoom{border:2px solid currentColor;border-radius:var(--r);background:none;padding:0 1.25rem}
+[hidden]{display:none!important}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.25rem}
+.wait #msg{animation:pulse 1.4s ease-in-out infinite alternate}@keyframes pulse{from{opacity:.45}}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 3rem;align-items:end;padding:0.75rem var(--gut) clamp(1.25rem,4vh,2.5rem)}
+.foot h1{min-height:2.16em;display:flex;align-items:end}
+.foot p{margin-top:0.5rem;min-height:3.1em;max-width:46ch}
+.ctl{display:grid;gap:var(--s1);width:min(25rem,100%)}
+#hold{position:relative;overflow:hidden;border:0;border-radius:var(--r);background:var(--ink);color:#fff;padding:1rem 1.5rem;min-height:3.75rem;font-size:var(--f-lead);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold i{position:absolute;inset:0;background:var(--bar);transform:scaleX(0);transform-origin:left}
+#hold span{position:relative}
+#hold:disabled{cursor:wait}
+.lit #hold{background:var(--c);color:var(--ink)}
+.lit #hold i{opacity:0}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick{gap:var(--s1)}
+.pick button{background:none;border:0;border-bottom:3px solid transparent;padding:0.5rem 0.25rem}
+.pick button:hover{border-color:color-mix(in srgb,currentColor 40%,transparent)}
+.pick [aria-pressed=true]{border-color:currentColor}
+
+.band{padding:clamp(3rem,7vw,6rem) var(--gut)}
+.in{max-width:77.5rem;margin:auto}
+#stones{background:#fff}
+.rows{margin-top:2.25rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s1) clamp(2rem,6vw,6rem);align-items:center;padding:1.75rem 0;border-top:2px solid var(--ink)}
+.row canvas{width:min(100%,30rem);aspect-ratio:1;display:block;justify-self:center}
+.row h3{font-size:var(--f-3)}
+.row p{margin-top:0.75rem}
+.row small{display:block;font-size:var(--f-small);margin-top:0.375rem}
+.row button{border:0;border-radius:var(--r);padding:0.875rem 1.375rem;margin-top:1.375rem;background:var(--ink);color:#fff}
+.row button:hover{background:#3a3126}
+#stones.reel{padding:0}
+.reel>.in{max-width:none}
+.reel h2{padding:clamp(2.5rem,6vw,5rem) var(--gut) clamp(2rem,4vw,3.5rem)}
+.reel .rows{margin-top:0}
+.reel .row{display:block;background:var(--k);height:165vh;height:165svh;padding:0;border:0}
+.reel .set{position:sticky;top:0;height:100vh;height:100svh;min-height:35rem;overflow:hidden;display:grid;align-items:center;padding:0 max(7vw,1rem,calc((100vw - 190vh)/2))}
+.reel .row canvas{position:absolute;inset:0;width:100%;height:100%}
+.reel .words{position:relative;margin-top:14vh;width:min(38%,26.875rem);justify-self:end;opacity:var(--say,1)}
+.reel .row:nth-child(even) .words{justify-self:start}
+.reel .row h3{font-size:var(--f-1)}
+.row small span{display:none}
+/* The giant name printed behind the stone is the title here; the heading stays for screen readers. */
+.reel .row h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reel .row small{font:400 var(--f-lead)/1.2 "Dela Gothic One",Impact,sans-serif;margin:0}.reel .row small span{display:inline}
+#form{background:var(--o);color:var(--oi);transition:background .4s,color .4s}
+.steps{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.steps p{margin-top:0.5rem}
+#grow{display:none}#form:not(.live) .bar{display:none}
+/* With 3D running, the section pins and the geode grows as the page scrolls. */
+#form.live{height:580vh;padding:0}
+.live .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:35rem;overflow:hidden;display:grid;align-items:center;padding:0 var(--gut)}
+.live #grow{display:block;position:absolute;inset:0;width:100%;height:100%}
+.live .in{position:relative;width:100%;display:grid;justify-items:end;gap:var(--s4)}
+.live h2,.live .steps{width:min(42%,30rem)}
+.live .steps{margin:0;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+.live li{position:relative;padding-left:1.5rem;opacity:.66;transition:opacity .35s}
+.live li.on{opacity:1}
+.live li::before,.live li::after{content:"";position:absolute;left:0;top:0.25rem;bottom:0.25rem;width:0.25rem;border-radius:2px;background:currentColor;opacity:.28}
+.live li::after{opacity:1;transform:scaleY(var(--f,0));transform-origin:top}
+#choose{transition:background .4s;background:var(--c)}
+#choose.reel{position:relative;padding-top:0;padding-bottom:0}
+#choose.reel .in{min-height:100vh;min-height:100svh;max-width:77.5rem;align-items:stretch;padding:clamp(3rem,7vw,6rem) 0}
+#choose.reel h2{padding:0}
+#choose.reel h2,#choose.reel .hint,#choose.reel dl{position:relative;z-index:1;pointer-events:none}
+#choose.reel .look{display:flex;flex-direction:column;justify-content:flex-end}
+#choose.reel .in{grid-template-rows:auto 1fr}
+#choose.reel #scan{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0}
+.live .pin{background:radial-gradient(circle at 28% 50%,color-mix(in srgb,var(--o) 66%,var(--glow)),var(--o) 44%,var(--deep) 100%)}
+.two>h2{grid-column:1/-1}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem}
+#scan{display:block;width:min(100%,32.5rem);aspect-ratio:1;margin-top:0.75rem;touch-action:pan-y}
+.hint{text-align:center;width:min(100%,32.5rem);min-height:3.1em;text-wrap:balance}
+/* Each test has its button; while it runs the button fills and the tip lights up. */
+.reel dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:center}
+.do{grid-column:2;grid-row:1/3;margin:0}
+.do button{position:relative;overflow:hidden;min-width:7.75rem;border:2px solid currentColor;border-radius:var(--r);background:none;padding:0 1rem;pointer-events:auto}
+.do button:hover{background:rgb(29 24 18/.08)}
+.do button::before{content:"";position:absolute;inset:0;background:rgb(255 255 255/.6);transform:scaleX(0);transform-origin:left}
+.do span{position:relative}
+.on .do button::before{animation:fill 5s linear both}
+@keyframes fill{to{transform:none}}
+dl>div:nth-child(1).on .do button::before{animation-duration:3.5s}dl>div:nth-child(2).on .do button::before{animation-duration:1.9s}dl>div:nth-child(3).on .do button::before{animation-duration:5.4s}
+dl:has(.on)>div{opacity:.55}dl>div,dl:has(.on)>.on{opacity:1;transition:opacity .35s}
+.plain :is(.do,.hint){display:none}
+dl{margin:0;display:grid;gap:var(--s3);align-content:center}
+dt{font-weight:600;font-size:var(--f-lead)}
+dd{margin:2px 0 0;max-width:60ch}
+
+/* ---- The bar at the top: stays with the visitor, and takes the tone of what is behind it ---- */
+.skip{position:fixed;left:1rem;top:-5rem;z-index:30;background:var(--ink);color:#fff;padding:0.75rem 1.125rem;border-radius:var(--r)}
+.skip:focus{top:0.75rem}
+.bar-top{position:fixed;inset:0 0 auto;z-index:10;height:var(--top);display:flex;align-items:center;gap:clamp(1rem,3vw,2.25rem);padding:0 var(--gut);transition:color .35s,opacity .5s,translate .45s var(--ease)}
+.bar-top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--under,transparent);opacity:0;transition:opacity .35s,background .35s}
+.bar-top.off::before{opacity:.9}
+.bar-top.light{color:#fff}
+.bar-top.away{translate:0 -100%}
+.bar-top:has(:focus-visible){translate:none}
+body:has(.film) .bar-top{opacity:0;pointer-events:none}
+.mark{font:400 1.625rem/2.75rem "Dela Gothic One",Impact,sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:clamp(1rem,2.6vw,2.125rem)}
+.links a{position:relative;display:flex;align-items:center;min-height:2.75rem;font-weight:600;text-decoration:none}
+.links a::before,.links a::after{content:"";position:absolute;left:0;right:0;bottom:0.375rem;height:3px;background:currentColor;transform:scaleX(0);transform-origin:left}
+.links a::before{opacity:.3;transition:transform .3s var(--ease)}
+.links a:hover::before,.links [aria-current]::before{transform:none}
+.links [aria-current]::after{transform:scaleX(var(--done,0))}
+#sound,#menu,#sheet form button{border:2px solid currentColor;border-radius:var(--r);background:none;min-height:2.75rem;padding:0 0.875rem;font-size:var(--f-small)}
+#sound span{display:inline-block;width:1.6em;text-align:left}
+#sound[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+#menu{display:none}
+#sheet{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden auto;background:radial-gradient(ellipse 90% 40% at 50% 30%,rgb(255 255 255/.3),transparent),var(--c);color:var(--ink)}
+#sheet[open]{display:grid;grid-template-rows:auto 1fr auto;animation:drop .45s var(--ease)}
+#sheet form{justify-self:end;padding:.75rem var(--gut)}
+#sheet nav{display:grid;align-content:center;gap:0.375rem;padding:1rem var(--gut)}
+#sheet nav a{font:400 clamp(1.75rem,min(10.5vw,8.5vh),4rem)/1.25 "Dela Gothic One",Impact,sans-serif;text-decoration:none}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelf button{position:relative;overflow:hidden;display:grid;align-content:end;min-height:min(11rem,30vh);border:0;padding:0 .5rem .875rem;background:radial-gradient(ellipse 70% 50% at 50% 34%,rgb(255 255 255/.36),transparent),linear-gradient(transparent 60%,rgb(0 0 0/.12)),var(--k);color:var(--ink)}
+.shelf b{position:relative;font-size:var(--f-small)}
+.shelf canvas{position:absolute;inset:0 0 auto;width:100%;height:78%;object-fit:contain;opacity:0;scale:.86;transition:opacity .35s,scale .5s var(--ease)}
+.shelf .drawn canvas{opacity:1;scale:1.12}
+.shelf .done.drawn{background:var(--k)}.shelf .done canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(#000 86%,transparent);mask-composite:intersect}
+.shelf :focus-visible{outline-offset:-.375rem}
+@media(prefers-reduced-motion:no-preference){#sheet[open] nav a{animation:rise .5s var(--ease) both}#sheet nav a:nth-child(2){animation-delay:.05s}#sheet nav a:nth-child(3){animation-delay:.1s}#sheet nav a:nth-child(4){animation-delay:.15s}}
+@keyframes rise{from{translate:0 1.5rem;opacity:0}}
+@keyframes drop{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+
+/* ---- The pressure ring that follows a mouse over the stone ---- */
+.ring{position:fixed;left:0;top:0;z-index:9;width:5.25rem;height:5.25rem;margin:-2.625rem 0 0 -2.625rem;display:grid;place-items:center;border-radius:50%;color:#fff;background:rgb(12 9 16/.62);pointer-events:none;opacity:0;transition:opacity .2s,background .2s;font-weight:600;font-size:var(--f-small)}
+.ring.press{background:none}.ring.press span{opacity:0}
+.ring.on{opacity:1}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg) scale(calc(1 - .16*var(--p,0)))}
+.ring circle{fill:none;stroke:currentColor;stroke-width:2.5;opacity:.4}
+.ring .fill{stroke-width:7;opacity:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+
+/* ---- Fracture: one section breaks into the next along an agate rim ---- */
+.crack{position:absolute;left:0;right:0;height:clamp(3.375rem,8vw,7.5rem);z-index:3;pointer-events:none;display:block;width:100%}
+.crack.up{bottom:calc(100% - 1px)}
+.crack.down{top:-1px}
+#stones,#test,#choose,#form,#vug{position:relative}
+
+/* A sheet of light passes over each heading as it comes up. The extra room keeps the tails of y, g and p inside the light. */
+.sweep{padding-bottom:.18em!important;margin-bottom:-.18em}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .sweep{background:linear-gradient(100deg,currentColor 42%,color-mix(in srgb,currentColor 16%,transparent) 58%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sweep linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+ @keyframes sweep{to{background-position:0 0}}
+ .letters h2{animation:near linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+ @keyframes near{from{transform:scale(1.35)}to{transform:none}}
+}}
+
+/* ---- Scratch test ---- */
+#test{overflow-x:clip;background:radial-gradient(ellipse 70% 42% at 50% 34%,rgb(255 255 255/.26),transparent),var(--c);transition:background-color .4s;padding-top:clamp(5rem,8vw,8rem);padding-bottom:clamp(7.5rem,13vw,12rem)}
+#test h2{font-size:var(--f-1)}.say{font-size:var(--f-0);max-width:14ch}
+.lead{margin-top:1.125rem;font-size:var(--f-lead);max-width:52ch}
+.knock>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem 3rem;align-items:center;margin-top:1rem}.knock .lead{margin:0;font-size:1.0625rem}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1)}
+@media(max-width:1000px){.knock>div{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools button{border:2px solid var(--ink);border-radius:var(--r);background:none;padding:0 .5rem;transition:background .2s,color .2s}
+.tools button:hover{background:rgb(29 24 18/.08)}
+.tools [aria-pressed=true]{background:var(--ink);color:#fff}
+.crack path{transition:fill .4s}
+
+.scale{position:relative;margin:1rem -1.375rem 0;padding:0 1.375rem}
+.lanes{display:grid;gap:var(--s3);margin-top:1.375rem}
+.about{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 1.125rem;margin-bottom:0.625rem}
+.lane h3{font-size:var(--f-3)}
+.lane p{font-size:var(--f-small);line-height:1.35}
+.track{position:relative;height:clamp(5.5rem,min(13.5vw,16.5vh),12rem);background:linear-gradient(rgb(29 24 18/.2),rgb(29 24 18/.1) 30%)}
+.rim{position:absolute;inset:0 auto 0 0;width:calc(var(--m)*100%)}
+.about b{margin-left:auto;font:400 var(--f-3)/1 "Dela Gothic One",Impact,sans-serif}
+/* Bands of agate until the photograph of the stone arrives. */
+.track .fill{position:absolute;inset:0 auto 0 0;width:calc(var(--m)*100%);background:linear-gradient(174deg,var(--b1),var(--b0) 9%,var(--b3) 14%,var(--b2) 21%,var(--b1) 33%,var(--b0) 37%,var(--b3) 48%,var(--b2) 52%,var(--b0) 63%,var(--b1) 70%,var(--b2) 78%,var(--b3) 86%,var(--b0));overflow:hidden}
+.fill canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.fill.real canvas{opacity:1}
+/* Polished stone: a bright top edge, a shaded foot, and a lamp where the pointer is. */
+.fill::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:soft-light;background:radial-gradient(circle 15rem at var(--lx,-20rem) var(--ly,0),#fff,transparent),linear-gradient(rgb(255 255 255/.85),transparent 14%,transparent 62%,rgb(0 0 0/.75))}
+/* A scratch: a dark groove with a lit edge, cut from left to right by a travelling glint. */
+.fill svg{z-index:2;position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--ease)}
+.fill path{fill:none;stroke:#0b0610;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.fill .g2{stroke:#fff;stroke-width:1.5}.fill .g1{stroke:rgb(255 255 255/.7);stroke-width:1}
+.cut .fill svg{clip-path:inset(0)}
+.fill::after{z-index:2;content:"";position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(90deg,transparent,rgb(255 255 255/.75),transparent);transform:translateX(-100%)}
+.cut .fill::after{transform:translateX(300%);transition:transform .7s var(--ease)}
+.track::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--v,.35)*100%);width:0.25rem;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.ticks{display:flex;justify-content:space-between;padding-top:2.125rem;font-weight:600;border-bottom:3px solid var(--ink)}
+.ticks span{width:0;display:grid;justify-content:center}
+#hard{position:absolute;inset:0;width:100%;height:100%;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:ew-resize;touch-action:pan-y}
+#hard::-webkit-slider-runnable-track{height:100%}
+#hard::-webkit-slider-thumb{-webkit-appearance:none;width:2.75rem;height:100%;background:radial-gradient(circle at 50% 0.875rem,var(--ink) 0.8125rem,transparent 0.875rem)}
+#hard::-moz-range-track{height:100%}
+#hard::-moz-range-thumb{width:2.75rem;height:100%;border:0;border-radius:0;background:radial-gradient(circle at 50% 0.875rem,var(--ink) 0.8125rem,transparent 0.875rem)}
+.verdict{margin-top:1.25rem;min-height:1.3em;font:400 clamp(1.25rem,2.4vw,1.875rem)/1.3 "Dela Gothic One",Impact,sans-serif}
+@media(max-width:800px){.verdict{min-height:2.6em}.about p{order:1;flex-basis:100%}}
+
+/* ---- The word itself, with the crystals showing through ---- */
+#vug{background:#000;color:#fff;padding-top:clamp(2.5rem,6vw,5.625rem)}
+.letters{position:relative;isolation:isolate;height:min(46vw,78vh);min-height:13.75rem;overflow:hidden;background:radial-gradient(circle at 50% 50%,var(--glow),var(--o) 80%)}
+.letters canvas{position:absolute;inset:0;width:100%;height:100%}
+.letters::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;background:linear-gradient(90deg,transparent 50%,color-mix(in srgb,var(--glow) 42%,transparent) 88%)}
+.letters h2{z-index:1;position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#fff;mix-blend-mode:multiply;font-size:min(43vw,74vh);line-height:.9;padding-bottom:.45em;will-change:transform;outline:40vw solid #000}
+.meaning{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem 4rem;align-items:end;padding:clamp(1.75rem,4vw,3.5rem) var(--gut) clamp(3.5rem,8vw,6.875rem);max-width:calc(77.5rem + 8vw)}
+.say{font-family:"Dela Gothic One",Impact,sans-serif;line-height:1.08;text-wrap:balance}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tray button{position:relative;overflow:hidden;display:grid;align-content:end;gap:0.375rem;text-align:left;border:0;padding:1.5rem var(--gut) 1.75rem;min-height:clamp(20rem,36vw,33rem);background:radial-gradient(ellipse 62% 48% at 50% 36%,rgb(255 255 255/.34),transparent),linear-gradient(transparent 58%,rgb(0 0 0/.09) 64%,transparent 86%),var(--k);color:var(--ink);transition:padding .35s var(--ease)}
+.tray button:first-child{padding-left:max(var(--gut),min(calc((100vw - 77.5rem)/2),15vw));padding-right:1rem}
+.tray button+button{padding-left:clamp(1rem,2.4vw,2.25rem)}
+@media(min-aspect-ratio:2/1) and (min-width:1400px){.tray button:first-child{padding-left:2.25rem}}
+.tray b{font:400 clamp(1.5rem,3.6vw,3.125rem)/1.05 "Dela Gothic One",Impact,sans-serif}
+.tray .done{background:var(--f);color:var(--fi)}
+.tray canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,scale .9s var(--ease),translate .6s var(--ease),rotate .6s var(--ease)}
+/* Shut: the rock stands on its own colour, over its shadow. It rises and tips toward you when you reach for it. */
+.tray .shut{inset:4% 0 auto;height:72%;object-fit:contain}
+.tray .stood:not(.real) .shut{opacity:1}
+.tray button::before{content:"";position:absolute;left:50%;top:57.5%;width:min(52%,17rem);height:9%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5),rgb(0 0 0/.16) 60%,transparent);opacity:0;transition:opacity .8s,scale .6s var(--ease)}
+.tray .stood:not(.real)::before{opacity:1}
+.tray :is(button:hover,:focus-visible):not(.real) .shut{translate:0 -5%;rotate:-5deg}
+.tray :is(button:hover,:focus-visible):not(.real)::before{scale:.82}
+.tray .done.real{color:var(--ink);background:var(--k)}.tray .real .kept{opacity:1}
+.tray .real:hover .kept{scale:1.05}.tray :is(b,span){position:relative}
+.tray :focus-visible{outline-offset:-0.5rem}
+footer{background:var(--night);color:#fff;padding:1.5rem var(--gut)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.25rem 2rem}
+footer a{display:inline-flex;align-items:center;min-height:2.75rem}
+/* Without 3D there is nothing to hold, so nothing offers it. */
+.plain :is(.shelf,.ring,#sound,.ctl,.row button,.tray){display:none}
+.still{display:block;width:100%;height:auto}
+.plain #stage .still{position:absolute;inset:0;height:100%;object-fit:contain}
+.plain #msg{align-self:end}
+.plain .row{background:var(--k);border:0;margin:0 calc(50% - 50vw);padding:2rem calc(50vw - 50%)}.plain #stones{overflow-x:clip;padding-bottom:0}
+.plain .set{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s3) 4rem;align-items:center}
+.plain .row{grid-template-columns:minmax(0,1fr)}
+.plain .row:nth-child(even) .still{order:1}
+.plain .row:nth-child(even) .set{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.plain #form{padding-top:clamp(7rem,14vw,12rem);padding-bottom:clamp(7rem,14vw,12rem)}
+.plain #form .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 4rem;align-items:center}
+.plain #form .still{grid-row:1/3}.plain #form h2{align-self:end}.plain #form .steps{align-self:start;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+@media(max-width:800px){.plain :is(.set,#form .in),.plain .row:nth-child(even) .set{grid-template-columns:minmax(0,1fr)}.plain .row:nth-child(even) .still{order:0}.plain #form .still{grid-row:auto}}
+@media(forced-colors:active){.spell i{display:none}.sweep{-webkit-text-fill-color:currentColor;animation:none}}
+@media(max-width:800px){
+ .links{display:none}#menu{display:block}.bar-top{gap:var(--s1)}
+ .meaning,.tray{grid-template-columns:minmax(0,1fr)}
+ .tray button,.tray button+button{min-height:13rem;padding:1.25rem var(--gut)}
+ .tray .kept{inset:0 0 0 auto;width:62%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+ .tray .shut{inset:0 -4% 0 auto;width:66%;height:100%}.tray button::before{left:71%;top:81%;width:38%}
+}
+@media(hover:none){.ring{display:none}}
+@media(prefers-reduced-motion:reduce){#sheet[open]{animation:none}}
+
+@media(max-width:800px){
+ .foot{grid-template-columns:minmax(0,1fr);gap:var(--s1)}.ctl{width:100%}
+ .foot h1{min-height:0}
+ .row,.two,.steps{grid-template-columns:minmax(0,1fr)}
+ .row canvas{max-width:22.5rem}
+}
+@media(max-width:800px){
+ .live .pin{align-items:stretch}
+ .live .in{height:100%;align-content:space-between;justify-items:start;padding:5rem 0 2rem}
+ .live h2,.live .steps{width:100%}
+}
+@media(max-width:800px){
+ .reel .set{align-items:end;padding:0 var(--gut) 2.5rem}
+ .reel .words{width:100%;margin-top:0}.reel .row:last-child .set{padding-bottom:5.5rem}
+ #choose.reel .in{padding:5.25rem 0 3rem}
+ /* The stone stays in view while the tips scroll past beneath it. */
+ #choose.reel .look{display:block;position:sticky;top:0;z-index:2;margin:0 calc(-1*var(--gut));background:var(--c);padding-bottom:.25rem}
+ #choose.reel .look::after{content:"";position:absolute;inset:100% 0 auto;height:1.5rem;background:linear-gradient(var(--c),transparent);pointer-events:none}
+ #choose.reel #scan{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);position:static;width:100%;height:min(92vw,42vh);height:min(92vw,42svh);margin:0;max-width:none}
+ .hint{width:100%;min-height:1.6em;padding:0 var(--gut)}
+ .reel dl>div{column-gap:1rem}.do button{min-width:6.75rem;padding:0 .625rem;scroll-margin-top:calc(min(92vw,42vh) + 4rem)}
+ .live .pin{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--o) 66%,var(--glow)),var(--o) 44%,var(--deep) 100%)}
+ .reel .row canvas{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.reel .row{height:100vh;height:100svh;min-height:35rem}}
+@media(max-width:800px),(max-height:820px){.live li{grid-area:1/1;opacity:0}}
+@media(max-width:420px){.pick button{font-size:var(--f-small)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Controls lean toward a mouse and give under a press. */
+@media(prefers-reduced-motion:no-preference){button{transition:translate .35s var(--ease),scale .2s var(--ease),background .2s,color .2s}button:active{scale:.97}.tray button:active{scale:1}}
+/* A phone on its side: keep the stone, its name and the main button on one screen. */
+@media(max-height:540px) and (min-width:560px){
+ .hero{min-height:20rem}.foot{grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;padding-top:0;padding-bottom:.75rem}
+ .foot h1{min-height:0;font-size:1.75rem}.foot p{min-height:0;font-size:.9375rem;line-height:1.35}
+ .ctl{gap:.25rem;width:20rem}#hold{min-height:3rem;padding:.5rem 1rem;font-size:1.0625rem}
+}
+@media(max-height:540px) and (min-width:801px){
+ /* The stone stays put while the tips scroll beside it. */
+ .reel .set{align-items:end;padding-bottom:3.25rem}.reel .words{margin-top:0;width:44%}.reel .row:last-child .set{padding-bottom:5.75rem}
+ #choose.reel .in{padding:4.5rem 0 3rem}
+ #choose.reel .look{position:sticky;top:0;align-self:start;height:100vh;height:100svh;padding-bottom:.5rem}
+ #choose.reel #scan{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+ .hint{min-height:0}.do button{scroll-margin:5rem}
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mordant: twelve cloths, dyed by code</title>
+<meta name="description" content="A dye house in the browser. Twelve cloths, each drawn by code from a real textile technique. Open one and dye it again.">
+<meta name="theme-color" content="#8e2516">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238e2516'/%3E%3Cpath d='M7 5h18v17q-4.500 6-9 0t-9 0z' fill='%23fbeeda'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-C0mP9gLr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CAyuP5QV.css">
+<script src="../nav.js" defer data-all-sites></script></head>
+<body>
+<a class="skip" href="#main">Skip to the cloths</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="bar__name" href="#/">Mordant</a>
+  <button class="bar__link" type="button" id="surprise">Pull one at random</button>
+</header>
+<main id="main" tabindex="-1">
+  <section id="gallery">
+    <h1 class="banner" data-cloth="banner"><span>Mordant</span></h1>
+    <p class="intro">A mordant is what makes a dye hold. Here are twelve cloths, each drawn by code from a real textile technique. Open one and dye it again.</p>
+    <ul class="cloths" id="cloths"></ul>
+    <footer class="end">
+      <p>That is the whole line. No two people see quite the same cloth once they start dyeing.</p>
+      <button type="button" class="button" id="surprise-end">Pull one at random</button>
+    </footer>
+  </section>
+  <article id="detail" hidden></article>
+</main>
+<nav class="vats" id="vats" aria-label="Filter by technique"></nav>
+<p class="sr" id="status" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"/tarnhold/_next/static/chunks/25c8cghoiuy_z.js"
+3:I[45345,["$2"],"default"]
+4:"/tarnhold/_next/static/chunks/12zzghlqdi8c5.js"
+5:I[39756,["$4"],"default"]
+6:"/tarnhold/_next/static/chunks/3k3fm9db5sio9.js"
+7:I[60542,["$2","$6"],"default"]
+8:I[37457,["$4"],"default"]
+9:"/tarnhold/_next/static/chunks/2x-kv1k_zoop4.js"
+a:I[26741,["$2","$9"],"default"]
+b:I[89699,["$2"],"default"]
+10:I[97367,["$4"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+16:"MetadataBoundary"
+17:I[97367,["$4"],"$16"]
+19:"/tarnhold/_next/static/chunks/1z3ix5kynwklh.js"
+1a:I[91731,["$2","$19"],"default"]
+:HL["/tarnhold/_next/static/chunks/2fp5w_q4og0q0.css","style"]
+:HL["/tarnhold/_next/static/media/b4bcbef9f06f9735-s.p.37az_hml-lcqo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tarnhold/_next/static/chunks/0oxdton5to06s.css","style"]
+:HL["/tarnhold/_next/static/chunks/04xhn_hz863ty.css","style"]
+d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","link","0",{"rel":"stylesheet","href":"/tarnhold/_next/static/chunks/0oxdton5to06s.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/tarnhold/_next/static/chunks/04xhn_hz863ty.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/tarnhold/_next/static/chunks/2sa67lyu5pz0o.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"box","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","box",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/tarnhold/_next/static/chunks/2fp5w_q4og0q0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/tarnhold/_next/static/chunks/25c8cghoiuy_z.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"_C5Iiq_variable","children":[["$","head",null,{"children":["$","style",null,{"dangerouslySetInnerHTML":{"__html":":root{--j-refuse:#ffa48c;--j-deep:#22303d;--j-tint:#ffe3b3;--j-accent:#e3b057;--j-accent-rgb:227 176 87;--j-button:#cdd5db;--j-on-button:#13171b;--j-accent-deep:#7b643a;--j-accent-light:#e3b057;--j-main:#41566d;--j-main-rgb:65 86 109;--j-main-deep:#384a5d;--j-soft-rgb:207 217 226;--j-ink:#15191d;--j-ink-rgb:21 25 29;--j-ink-2:#272a2d;--j-ink-2-rgb:39 42 45;--j-ink-3:#3d3f40;--j-ink-muted:#6a6968;--j-paper:#f4eee2;--j-paper-rgb:244 238 226;--j-paper-2:#f8f5ee;--j-paper-2-rgb:248 245 238;--j-paper-3:#d5d0c6;--j-paper-muted:#9f9d97;--j-night:#06080a;--j-night-rgb:6 8 10;--j-veil-0:#0b1116;--j-veil-1:#0c1218;--j-veil-2:#292e34;--j-veil-day-0:#11161d;--j-veil-day-1:#161a1f;--j-veil-day-2:#1a1d20;--display:var(--font-display), system-ui, sans-serif;--body:var(--font-display), system-ui, sans-serif;--mono:ui-monospace, \"SFMono-Regular\", Consolas, monospace;--j-note-font:var(--font-display), system-ui, sans-serif}"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main-content","children":"Skip to content"}],["$","$L3",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$7","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/tarnhold/_next/static/chunks/3k3fm9db5sio9.js","async":true,"nonce":"$undefined"}]],"template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$La",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","footer",null,{"className":"site-footer","children":["$","div",null,{"className":"footer-base","children":[["$","span",null,{"children":"Tarnhold is made up for practice."}],["$","nav",null,{"aria-label":"Footer navigation","children":[["$","$Lb","/",{"href":"/","children":"Home"}],["$","$Lb","/about",{"href":"/about","children":"The works"}],["$","$Lb","/box",{"href":"/box","children":"Your box"}]]}]]}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":"$L15"}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":"$L18"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1a",[["$","link","0",{"rel":"stylesheet","href":"/tarnhold/_next/static/chunks/2fp5w_q4og0q0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"qiG8KwfCdqYq5JQlOGtpG"}
+1b:"/tarnhold/_next/static/chunks/2sa67lyu5pz0o.js"
+1c:I[61038,["$2","$1b"],"default"]
+d:C
+f:["$","$L1c",null,{}]
+15:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[27201,["$4"],"IconMark"]
+12:null
+18:[["$","title","0",{"children":"Your box | Tarnhold"}],["$","meta","1",{"name":"description","content":"Lock a secret in your own browser, with a passphrase only you know. Nothing you type is sent anywhere."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/box/"}],["$","meta","3",{"property":"og:title","content":"Your box"}],["$","meta","4",{"property":"og:description","content":"Lock a secret in your own browser, with a passphrase only you know. Nothing you type is sent anywhere."}],["$","meta","5",{"property":"og:url","content":"http://localhost:3000/box/"}],["$","meta","6",{"property":"og:site_name","content":"Tarnhold"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"Your box"}],["$","meta","10",{"name":"twitter:description","content":"Lock a secret in your own browser, with a passphrase only you know. Nothing you type is sent anywhere."}],["$","link","11",{"rel":"icon","href":"/tarnhold/icon.svg?icon.0ik5yi8mwi0xc.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","12",{}]]
