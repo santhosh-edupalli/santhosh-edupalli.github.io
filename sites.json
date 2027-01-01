@@ -16,7 +16,8 @@
   {"path":"sunlit-atrium","name":"Sunlit Atrium","line":"Walk a hall full of plants and move the sun yourself.","bg":"#6b5b41","fg":"#fff6e0"},
   {"path":"emberwick","name":"Emberwick","line":"A small quest with a village, monsters and nightfall.","bg":"#16301f","fg":"#ff9d85"},
   {"path":"tidepool-match","name":"Tidepool","line":"Match three sea creatures before the moves run out.","bg":"#0d5263","fg":"#d7fbff"},
-  {"path":"lantern-drift","name":"Lantern Drift","line":"Float a lantern through five groovy rounds.","bg":"#f6409a","fg":"#2c0b4d"}]},
+  {"path":"lantern-drift","name":"Lantern Drift","line":"Float a lantern through five groovy rounds.","bg":"#f6409a","fg":"#2c0b4d"},
+  {"path":"vistara","name":"Vistara","line":"Walk through new homes in Hyderabad, from the gate to the balcony.","bg":"#efb02e","fg":"#251c15"}]},
  {"group":"Products and ideas","sites":[
   {"path":"tarnhold","name":"Tarnhold","line":"A vault door that opens as you scroll.","bg":"#1d2638","fg":"#f3ead6"},
   {"path":"overshoot","name":"Overshoot","line":"The twelve principles of animation, performed by one ball.","bg":"#8d1579","fg":"#ffffff"},

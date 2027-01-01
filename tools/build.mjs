@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, relative, dirname } from 'node:path';
 const root = join(import.meta.dirname, '..'), groups = JSON.parse(read(join(root, 'sites.json'), 'utf8')), all = groups.flatMap(g => g.sites);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty','Twenty-one'];
 const count = words[all.length] || all.length;
 
 const pages = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? pages(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
@@ -57,7 +57,7 @@ ${groups.map(g => `<section><h2>${esc(g.group)}</h2><ul class="wall">
 ${g.sites.map(s => `<li><a href="${s.path}/"><div class="shot" style="--c:${s.bg}"><img src="home/shots/${s.path}.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div><h3>${esc(s.name)}</h3><p>${esc(s.line)}</p></a></li>`).join('\n')}
 </ul></section>`).join('\n')}
 </main>
-<footer><p>The studios, shops and companies here are invented. Nothing is for sale, and nothing you type is sent to a shop.</p></footer>
+<footer><p>Vistara is a real project in Hyderabad, and its pictures are artist’s impressions. The other studios, shops and companies here are invented. Nothing is for sale on this site, and nothing you type is sent to a shop.</p></footer>
 </body>
 </html>
 `);

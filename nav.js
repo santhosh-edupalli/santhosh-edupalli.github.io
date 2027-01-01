@@ -1,7 +1,7 @@
 /* The "All sites" tab on every site. Its styles live in a shadow root, so it cannot change a site or be changed by one. */
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const sites = /*sites*/[["noon","Noon"],["lull","Lull"],["dent","Dent"],["aphelion","Aphelion"],["gullet","Gullet"],["geode","Vug"],["ninefold","Ninefold"],["fenwake","Fenwake"],["loomhouse","Loomhouse"],["loom-and-lane","Loom & Lane"],["neon-harbor","Neon Harbor"],["sunlit-atrium","Sunlit Atrium"],["emberwick","Emberwick"],["tidepool-match","Tidepool"],["lantern-drift","Lantern Drift"],["tarnhold","Tarnhold"],["overshoot","Overshoot"],["mordant","Mordant"],["orbit","Orbit"],["tidewick","Tidewick"]]/*end*/;
+  const sites = /*sites*/[["noon","Noon"],["lull","Lull"],["dent","Dent"],["aphelion","Aphelion"],["gullet","Gullet"],["geode","Vug"],["ninefold","Ninefold"],["fenwake","Fenwake"],["loomhouse","Loomhouse"],["loom-and-lane","Loom & Lane"],["neon-harbor","Neon Harbor"],["sunlit-atrium","Sunlit Atrium"],["emberwick","Emberwick"],["tidepool-match","Tidepool"],["lantern-drift","Lantern Drift"],["vistara","Vistara"],["tarnhold","Tarnhold"],["overshoot","Overshoot"],["mordant","Mordant"],["orbit","Orbit"],["tidewick","Tidewick"]]/*end*/;
   const here = location.pathname.slice(base.pathname.length).split('/')[0];
   const at = sites.findIndex(s => s[0] === here);
   const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };

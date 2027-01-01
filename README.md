@@ -1,6 +1,6 @@
 # Portfolio
 
-Twenty interactive websites on one domain. The home page is `/`, and each site has its own address: `/noon/`, `/geode/`, `/orbit/` and so on.
+Twenty-one interactive websites on one domain. The home page is `/`, and each site has its own address: `/noon/`, `/geode/`, `/orbit/` and so on.
 `/?site=noon` also works and goes to `/noon/`.
 
 It is plain files. There is no server, database or build step to run on the host.
